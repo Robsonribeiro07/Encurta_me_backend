@@ -1,0 +1,832 @@
+{
+	"openapi": "3.0.0",
+	"components": {
+		"examples": {},
+		"headers": {},
+		"parameters": {},
+		"requestBodies": {},
+		"responses": {},
+		"schemas": {
+			"IUserSchema": {
+				"properties": {
+					"email": {
+						"type": "string"
+					},
+					"id": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"email"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"mongoose.Types.ObjectId": {
+				"type": "string"
+			},
+			"ClerkWebhookPayload": {
+				"properties": {
+					"data": {
+						"properties": {
+							"email_addresses": {
+								"items": {
+									"properties": {
+										"verification": {
+											"properties": {
+												"status": {
+													"type": "string"
+												}
+											},
+											"additionalProperties": {},
+											"type": "object"
+										},
+										"email_address": {
+											"type": "string"
+										},
+										"id": {
+											"type": "string"
+										}
+									},
+									"additionalProperties": {},
+									"type": "object"
+								},
+								"type": "array"
+							},
+							"last_name": {
+								"type": "string",
+								"nullable": true
+							},
+							"first_name": {
+								"type": "string"
+							},
+							"id": {
+								"type": "string"
+							}
+						},
+						"additionalProperties": {},
+						"required": [
+							"id"
+						],
+						"type": "object"
+					},
+					"type": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"data"
+				],
+				"type": "object",
+				"additionalProperties": {}
+			},
+			"INotification": {
+				"properties": {
+					"userId": {
+						"type": "string"
+					},
+					"type": {
+						"type": "string",
+						"enum": [
+							"info",
+							"success",
+							"warning",
+							"error",
+							"all",
+							"read",
+							"unread"
+						]
+					},
+					"title": {
+						"type": "string"
+					},
+					"message": {
+						"type": "string"
+					},
+					"read": {
+						"type": "boolean"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"link": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"userId",
+					"type",
+					"message",
+					"read",
+					"createdAt"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"CreateNotificationParams": {
+				"properties": {
+					"userId": {
+						"type": "string"
+					},
+					"message": {
+						"type": "string"
+					},
+					"type": {
+						"type": "string",
+						"enum": [
+							"info",
+							"success",
+							"warning",
+							"error"
+						]
+					},
+					"title": {
+						"type": "string"
+					},
+					"link": {
+						"type": "string"
+					}
+				},
+				"type": "object",
+				"additionalProperties": false
+			},
+			"IGetallNotificationResult": {
+				"properties": {
+					"notifications": {
+						"items": {
+							"$ref": "#/components/schemas/INotification"
+						},
+						"type": "array"
+					},
+					"totalPages": {
+						"type": "number",
+						"format": "double"
+					},
+					"currentPage": {
+						"type": "number",
+						"format": "double"
+					},
+					"totalItems": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"notifications",
+					"totalPages",
+					"currentPage",
+					"totalItems"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"IShortenedUrlSchema": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"originalUrl": {
+						"type": "string"
+					},
+					"shortenedUrl": {
+						"type": "string"
+					},
+					"userId": {
+						"type": "string"
+					},
+					"clicks": {
+						"type": "number",
+						"format": "double"
+					},
+					"expiresAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"status": {
+						"type": "string",
+						"enum": [
+							"active",
+							"inactive",
+							"pending",
+							"expired"
+						]
+					}
+				},
+				"required": [
+					"id",
+					"originalUrl",
+					"shortenedUrl",
+					"userId",
+					"clicks",
+					"status"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"IShortenEditableFields": {
+				"properties": {
+					"originalUrl": {
+						"type": "string"
+					},
+					"shortenedUrl": {
+						"type": "string"
+					},
+					"expiresAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"status": {
+						"type": "string"
+					}
+				},
+				"type": "object",
+				"additionalProperties": false
+			},
+			"IEditShortenParamsBody": {
+				"properties": {
+					"shortenId": {
+						"type": "string"
+					},
+					"newData": {
+						"$ref": "#/components/schemas/IShortenEditableFields"
+					}
+				},
+				"type": "object",
+				"additionalProperties": false
+			},
+			"ShortenedUrlOutput": {
+				"properties": {
+					"clicks": {
+						"type": "number",
+						"format": "double"
+					},
+					"userId": {
+						"type": "string"
+					},
+					"shortenedUrl": {
+						"type": "string"
+					},
+					"originalUrl": {
+						"type": "string"
+					},
+					"id": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"clicks",
+					"userId",
+					"shortenedUrl",
+					"originalUrl",
+					"id"
+				],
+				"type": "object"
+			},
+			"ICreateNewShortenParams": {
+				"properties": {
+					"originalUrl": {
+						"type": "string"
+					},
+					"userId": {
+						"type": "string"
+					},
+					"customUrl": {
+						"type": "string"
+					},
+					"expiresAt": {
+						"type": "string"
+					}
+				},
+				"type": "object",
+				"additionalProperties": false
+			},
+			"IGetAllShortenResult": {
+				"properties": {
+					"shortenedUrls": {
+						"items": {
+							"$ref": "#/components/schemas/IShortenedUrlSchema"
+						},
+						"type": "array"
+					},
+					"totalPages": {
+						"type": "number",
+						"format": "double"
+					},
+					"currentPage": {
+						"type": "number",
+						"format": "double"
+					},
+					"totalItems": {
+						"type": "number",
+						"format": "double"
+					},
+					"totalClicks": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"shortenedUrls",
+					"totalPages",
+					"currentPage",
+					"totalItems",
+					"totalClicks"
+				],
+				"type": "object",
+				"additionalProperties": false
+			}
+		},
+		"securitySchemes": {
+			"bearerAuth": {
+				"type": "http",
+				"scheme": "bearer",
+				"bearerFormat": "JWT"
+			}
+		}
+	},
+	"info": {
+		"title": "API EncurtaMe",
+		"version": "1.0.0",
+		"description": "⚠️ Todas as requisições exigem autenticação via token.\n\nCaso a requisição **não seja feita pelo front-end**, envie no header:\n\n`user_from_insomnia: <user_id>`\n\nE certifique-se de que o header `origin` contenha `insomnia` ou `postman`.\n\nIsso identifica o usuário no banco de dados e permite acesso via agentes externos (ex: Insomnia, Postman).",
+		"license": {
+			"name": "ISC"
+		},
+		"contact": {}
+	},
+	"paths": {
+		"/{shortenedUrl}": {
+			"get": {
+				"operationId": "Redirect",
+				"responses": {
+					"204": {
+						"description": "No content"
+					},
+					"500": {
+						"description": "Internal server error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "number",
+									"enum": [
+										null
+									],
+									"nullable": true
+								}
+							}
+						}
+					}
+				},
+				"description": "Redireciona para a URL original com base na URL encurtada",
+				"tags": [
+					"Redirect"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"description": "A parte curta da URL",
+						"in": "path",
+						"name": "shortenedUrl",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/user/create": {
+			"post": {
+				"operationId": "CreateUser",
+				"responses": {
+					"201": {
+						"description": "Created",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/IUserSchema"
+										},
+										{
+											"properties": {
+												"_id": {
+													"$ref": "#/components/schemas/mongoose.Types.ObjectId"
+												}
+											},
+											"required": [
+												"_id"
+											],
+											"type": "object"
+										},
+										{
+											"properties": {
+												"__v": {
+													"type": "number",
+													"format": "double"
+												}
+											},
+											"required": [
+												"__v"
+											],
+											"type": "object"
+										}
+									]
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Email and ID are required"
+					},
+					"401": {
+						"description": "Emails is ready registered"
+					}
+				},
+				"tags": [
+					"Users"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/IUserSchema"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/user/create-with-clerk-webhook": {
+			"post": {
+				"operationId": "CreateUserWithClerkWebhook",
+				"responses": {
+					"201": {
+						"description": "Created",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/IUserSchema"
+										},
+										{
+											"properties": {
+												"_id": {
+													"$ref": "#/components/schemas/mongoose.Types.ObjectId"
+												}
+											},
+											"required": [
+												"_id"
+											],
+											"type": "object"
+										},
+										{
+											"properties": {
+												"__v": {
+													"type": "number",
+													"format": "double"
+												}
+											},
+											"required": [
+												"__v"
+											],
+											"type": "object"
+										}
+									]
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Users"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ClerkWebhookPayload"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/user/notifications/create": {
+			"post": {
+				"operationId": "CreateNotification",
+				"responses": {
+					"201": {
+						"description": "Created",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/INotification"
+										},
+										{
+											"properties": {
+												"_id": {
+													"$ref": "#/components/schemas/mongoose.Types.ObjectId"
+												}
+											},
+											"required": [
+												"_id"
+											],
+											"type": "object"
+										},
+										{
+											"properties": {
+												"__v": {
+													"type": "number",
+													"format": "double"
+												}
+											},
+											"required": [
+												"__v"
+											],
+											"type": "object"
+										}
+									]
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Users"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CreateNotificationParams"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/user/notifications/all": {
+			"get": {
+				"operationId": "GetAllNotifications",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/IGetallNotificationResult"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Users"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "page",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "limit",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "filter",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"enum": [
+								"info",
+								"success",
+								"warning",
+								"error",
+								"all",
+								"read",
+								"unread"
+							]
+						}
+					}
+				]
+			}
+		},
+		"/links/actions/update/shorten": {
+			"patch": {
+				"operationId": "UpdateShortLink",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/IShortenedUrlSchema"
+										},
+										{
+											"properties": {
+												"_id": {
+													"$ref": "#/components/schemas/mongoose.Types.ObjectId"
+												}
+											},
+											"required": [
+												"_id"
+											],
+											"type": "object"
+										},
+										{
+											"properties": {
+												"__v": {
+													"type": "number",
+													"format": "double"
+												}
+											},
+											"required": [
+												"__v"
+											],
+											"type": "object"
+										}
+									]
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Links Actions"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/IEditShortenParamsBody"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/links/shorten": {
+			"post": {
+				"operationId": "CreateShortLink",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ShortenedUrlOutput"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Links"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ICreateNewShortenParams"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/links/all-shorten": {
+			"get": {
+				"operationId": "GetAllShorten",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/IGetAllShortenResult"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Links"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "page",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "limit",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "filter",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"enum": [
+								"all",
+								"active",
+								"inactive",
+								"pending",
+								"expired"
+							]
+						}
+					}
+				]
+			}
+		},
+		"/links/statistics/last-month": {
+			"get": {
+				"operationId": "GetStatisticsLastMonth",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"clickChanger": {
+											"type": "number",
+											"format": "double"
+										},
+										"linkChanger": {
+											"type": "number",
+											"format": "double"
+										},
+										"totalUrls": {},
+										"totalClicks": {}
+									},
+									"required": [
+										"clickChanger",
+										"linkChanger",
+										"totalUrls",
+										"totalClicks"
+									],
+									"type": "object"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Links"
+				],
+				"security": [],
+				"parameters": []
+			}
+		}
+	},
+	"servers": [
+		{
+			"url": "/api"
+		}
+	]
+}

@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "typeRoots": ["./src/types", "./node_modules/@types"],
+
+    "module": "esnext",
+    "target": "esnext",
+    "moduleResolution": "bundler",
+
+    "lib": ["esnext"],
+
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+
+    "strict": true,
+    "verbatimModuleSyntax": true,
+    "jsx": "react-jsx",
+
+    // 👇 Decorators
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+
+    // 👇 importante: false para decorators funcionarem
+    "isolatedModules": false,
+
+    "skipLibCheck": true,
+    "types": ["node"]
+  }
+}
