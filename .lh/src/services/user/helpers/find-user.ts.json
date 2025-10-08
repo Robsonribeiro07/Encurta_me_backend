@@ -1,0 +1,26 @@
+{
+    "sourceFile": "src/services/user/helpers/find-user.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1759922418156,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759922525412,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,20 +1,14 @@\n-import { HttpError } from '../../../controllers/erros/http-erros'\n-import { type IUserSchema, UserModel } from '../../../models/user/user-schema'\n-import { ZodError } from 'zod'\n+import { BadRequestError, HttpError, NotFoundError } from '../../../controllers/erros/http-erros'\n+import { UserModel, type IUserSchema } from '../../../models/user/user-schema'\n \n export async function FindUserServiceHelper({ id }: IUserSchema) {\n-  if (!id) throw new HttpError(400, 'Email and ID are required')\n+  if (!id) throw new BadRequestError( 'ID is required')\n \n-  try {\n-    const userData = await UserModel.findOne({ id }).exec()\n-    return userData?.toObject()\n-  } catch (error: any) {\n-    if (error instanceof HttpError) throw error\n+  const userData = await UserModel.findOne({ id }).exec()\n \n-    if (error instanceof ZodError) {\n-      throw new HttpError(400, error.issues.map((e) => e.message).join(', '))\n-    }\n+  if (!userData) {\n+    throw new NotFoundError('User not found')\n   }\n \n-  throw new HttpError(500, 'Internal server error')\n+  return userData.toObject()\n }\n"
+                },
+                {
+                    "date": 1759922605437,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,8 +1,8 @@\n import { BadRequestError, HttpError, NotFoundError } from '../../../controllers/erros/http-erros'\n import { UserModel, type IUserSchema } from '../../../models/user/user-schema'\n \n-export async function FindUserServiceHelper({ id }: IUserSchema) {\n+export async function FindUserServiceHelper({ id }: Omit<IUserSchema, 'email'>) {\n   if (!id) throw new BadRequestError('ID is required')\n \n   const userData = await UserModel.findOne({ id }).exec()\n \n"
+                }
+            ],
+            "date": 1759922418156,
+            "name": "Commit-0",
+            "content": "import { HttpError } from '../../../controllers/erros/http-erros'\nimport { type IUserSchema, UserModel } from '../../../models/user/user-schema'\nimport { ValidateUser } from './validade'\nimport { ZodError } from 'zod'\n\nexport async function FindUserServiceHelper({ id }: IUserSchema) {\n  if (!id) throw new HttpError(400, 'Email and ID are required')\n\n  try {\n     const userData = await UserModel.findOne({ id }).exec()\n    return userData?.toObject()\n  } catch (error: any) {\n    if (error instanceof HttpError) throw error\n\n    if (error instanceof ZodError) {\n      throw new HttpError(400, error.issues.map((e) => e.message).join(', '))\n    }\n  }\n\n  throw new HttpError(500, 'Internal server error')\n}\n"
+        }
+    ]
+}

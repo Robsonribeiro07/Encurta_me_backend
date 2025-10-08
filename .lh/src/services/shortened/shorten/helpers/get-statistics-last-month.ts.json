@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/services/shortened/shorten/helpers/get-statistics-last-month.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759876642929,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759876642929,
+            "name": "Commit-0",
+            "content": "import { startOfMonth, subMonths } from 'date-fns'\nimport { BadRequestError } from '../../../../controllers/erros/http-erros'\nimport { ShortenedUrlModel } from '../../../../models/shortened_urls-schema'\n\ninterface IGetStatisticsLastMonthProps {\n  userId: string\n}\n\nexport async function getStaticstLastMonthHelper({ userId }: IGetStatisticsLastMonthProps) {\n  if (!userId) throw new BadRequestError('User ID is required')\n\n  try {\n    const now = new Date()\n    const startOfLastMonth = startOfMonth(subMonths(now, 1))\n    const startOfThisMonth = startOfMonth(now)\n    const startOfTwoMonthsAgo = startOfMonth(subMonths(now, 2))\n\n    const LastMonthStats = await ShortenedUrlModel.aggregate([\n      {\n        $match: {\n          userId, // ← ADICIONADO\n          createdAt: {\n            $gte: startOfLastMonth,\n            $lt: startOfThisMonth,\n          },\n        },\n      },\n      {\n        $group: {\n          _id: null,\n          totalClicks: { $sum: '$clicks' },\n          totalUrls: { $sum: 1 },\n        },\n      },\n    ])\n\n    const prevMonthStats = await ShortenedUrlModel.aggregate([\n      {\n        $match: {\n          userId,\n          createdAt: {\n            $gte: startOfTwoMonthsAgo,\n            $lt: startOfLastMonth,\n          },\n        },\n      },\n      {\n        $group: {\n          _id: null,\n          totalClicks: { $sum: '$clicks' },\n          totalUrls: { $sum: 1 },\n        },\n      },\n    ])\n\n    const last = LastMonthStats[0] || { totalClicks: 0, totalUrls: 0 }\n    const prev = prevMonthStats[0] || { totalClicks: 0, totalUrls: 0 }\n\n    const linkChanger =\n      prev.totalUrls === 0\n        ? last.totalUrls > 0\n          ? 100\n          : 0 // ← MELHORADO\n        : ((last.totalUrls - prev.totalUrls) / prev.totalUrls) * 100\n\n    const clickChanger =\n      prev.totalClicks === 0\n        ? last.totalClicks > 0\n          ? 100\n          : 0 // ← MELHORADO\n        : ((last.totalClicks - prev.totalClicks) / prev.totalClicks) * 100\n\n    return {\n      totalClicks: last.totalClicks,\n      totalUrls: last.totalUrls,\n      linkChanger: Math.round(linkChanger * 100) / 100, // ← Arredondado para 2 casas decimais\n      clickChanger: Math.round(clickChanger * 100) / 100, // ← Arredondado para 2 casas decimais\n    }\n  } catch (error) {\n    if (error instanceof BadRequestError) {\n      throw new BadRequestError('Failed to get statistics')\n    }\n    throw new Error('Internal server error')\n  }\n}\n"
+        }
+    ]
+}

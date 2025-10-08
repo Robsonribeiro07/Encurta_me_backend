@@ -1,0 +1,26 @@
+{
+    "sourceFile": "src/services/shortened/Actions/action-shorten-service.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1759876730547,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759877135557,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,1 +1,7 @@\n-export class ShortenActionsService {}\n+import { EditShortenService, type IEditShortenParams } from \"./helpers/edit-shorten-service\";\n+\n+export class ShortenActionsService {\n+    async editShorten(params:IEditShortenParams) {\n+        return await EditShortenService(params)\n+    }\n+}\n"
+                },
+                {
+                    "date": 1759878707083,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,7 +1,7 @@\n-import { EditShortenService, type IEditShortenParams } from './helpers/edit-shorten-service'\n+import { EditShortenService, type IEditShortenParams, type IEditShortenParamsBody } from './helpers/edit-shorten-service'\n \n export class ShortenActionsService {\n-  async editShorten(params: IEditShortenParams) {\n+  async editShorten(params: IEditShortenParamsBody & IEditShortenParams) {\n     return await EditShortenService(params)\n   }\n }\n"
+                }
+            ],
+            "date": 1759876730547,
+            "name": "Commit-0",
+            "content": "\nexport class ShortenActionsService {\n  \n}\n"
+        }
+    ]
+}

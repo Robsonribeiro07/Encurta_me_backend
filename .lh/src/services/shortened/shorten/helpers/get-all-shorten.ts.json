@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/services/shortened/shorten/helpers/get-all-shorten.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759876642929,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759876642929,
+            "name": "Commit-0",
+            "content": "import { BadRequestError } from '../../../../controllers/erros/http-erros'\nimport { ShortenedUrlModel, type IShortenedUrlSchema } from '../../../../models/shortened_urls-schema'\n\nexport interface IGetAllShortenProps {\n  userId: string\n  page?: number\n  limit?: number\n  filter?: 'all' | 'active' | 'inactive' | 'pending' | 'expired'\n}\n\nexport interface IGetAllShortenResult {\n  shortenedUrls: IShortenedUrlSchema[]\n  totalPages: number\n  currentPage: number\n  totalItems: number\n  totalClicks: number\n}\nexport async function GetAllShortenHelper({\n  userId,\n  page = 1,\n  limit = 10,\n  filter = 'all',\n}: IGetAllShortenProps): Promise<IGetAllShortenResult> {\n  if (!userId) throw new BadRequestError('User ID is required')\n\n  try {\n    const filterQuery = filter && filter !== 'all' ? { status: filter, userId } : { userId }\n    const shortenedUrls = await ShortenedUrlModel.find(filterQuery)\n      .skip((page - 1) * limit)\n      .limit(limit)\n      .lean()\n\n    const shortenedUrlsWithoutLimit = await ShortenedUrlModel.find(filterQuery)\n\n    const total = await ShortenedUrlModel.countDocuments(filterQuery)\n\n    const totalPages = Math.ceil(total / limit)\n    const totalClicks = shortenedUrlsWithoutLimit.reduce((acc, url) => acc + url.clicks, 0)\n\n    return {\n      shortenedUrls,\n      totalPages,\n      currentPage: page,\n      totalItems: total,\n      totalClicks,\n    }\n  } catch (error) {\n    if (error instanceof BadRequestError) throw error\n    throw new BadRequestError('Error fetching shortened URLs')\n  }\n}\n"
+        }
+    ]
+}

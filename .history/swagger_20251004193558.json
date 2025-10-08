@@ -1,0 +1,358 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Encurta Me API",
+    "description": "API para encurtamento de URLs",
+    "version": "1.0.0",
+    "contact": {
+      "name": "API Support",
+      "email": "support@encurtame.com"
+    },
+    "license": {
+      "name": "MIT",
+      "url": "https://opensource.org/licenses/MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Servidor de desenvolvimento"
+    },
+    {
+      "url": "https://api.encurtame.com",
+      "description": "Servidor de produção"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Health check da API",
+        "description": "Endpoint para verificar se a API está funcionando",
+        "tags": ["Health"],
+        "responses": {
+          "200": {
+            "description": "API funcionando corretamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "API Encurta Me funcionando!"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2025-10-04T10:30:00Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shorten": {
+      "post": {
+        "summary": "Encurtar uma URL",
+        "description": "Cria uma versão encurtada de uma URL longa",
+        "tags": ["URL"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["url"],
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "URL a ser encurtada",
+                    "example": "https://www.google.com/search?q=openapi+swagger"
+                  },
+                  "customAlias": {
+                    "type": "string",
+                    "description": "Alias personalizado (opcional)",
+                    "example": "meu-link",
+                    "pattern": "^[a-zA-Z0-9_-]+$",
+                    "minLength": 3,
+                    "maxLength": 50
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "URL encurtada com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShortenedUrl"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Alias já existe",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{shortCode}": {
+      "get": {
+        "summary": "Redirecionar para URL original",
+        "description": "Redireciona para a URL original usando o código encurtado",
+        "tags": ["URL"],
+        "parameters": [
+          {
+            "name": "shortCode",
+            "in": "path",
+            "required": true,
+            "description": "Código da URL encurtada",
+            "schema": {
+              "type": "string",
+              "example": "abc123"
+            }
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirecionamento para URL original",
+            "headers": {
+              "Location": {
+                "description": "URL de destino",
+                "schema": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "URL não encontrada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stats/{shortCode}": {
+      "get": {
+        "summary": "Estatísticas da URL",
+        "description": "Obter estatísticas de acesso de uma URL encurtada",
+        "tags": ["Statistics"],
+        "parameters": [
+          {
+            "name": "shortCode",
+            "in": "path",
+            "required": true,
+            "description": "Código da URL encurtada",
+            "schema": {
+              "type": "string",
+              "example": "abc123"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Estatísticas da URL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UrlStats"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "URL não encontrada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ShortenedUrl": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID único da URL encurtada",
+            "example": "abc123"
+          },
+          "originalUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL original",
+            "example": "https://www.google.com/search?q=openapi+swagger"
+          },
+          "shortUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL encurtada",
+            "example": "http://localhost:3000/abc123"
+          },
+          "shortCode": {
+            "type": "string",
+            "description": "Código da URL encurtada",
+            "example": "abc123"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Data de criação",
+            "example": "2025-10-04T10:30:00Z"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Data de expiração (opcional)",
+            "example": "2025-11-04T10:30:00Z"
+          }
+        },
+        "required": ["id", "originalUrl", "shortUrl", "shortCode", "createdAt"]
+      },
+      "UrlStats": {
+        "type": "object",
+        "properties": {
+          "shortCode": {
+            "type": "string",
+            "description": "Código da URL encurtada",
+            "example": "abc123"
+          },
+          "originalUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL original",
+            "example": "https://www.google.com/search?q=openapi+swagger"
+          },
+          "totalClicks": {
+            "type": "integer",
+            "description": "Total de cliques",
+            "example": 42
+          },
+          "uniqueClicks": {
+            "type": "integer",
+            "description": "Cliques únicos",
+            "example": 35
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Data de criação",
+            "example": "2025-10-04T10:30:00Z"
+          },
+          "lastAccessedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Último acesso",
+            "example": "2025-10-04T15:45:00Z"
+          },
+          "clicksByDay": {
+            "type": "array",
+            "description": "Cliques por dia",
+            "items": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "example": "2025-10-04"
+                },
+                "clicks": {
+                  "type": "integer",
+                  "example": 15
+                }
+              }
+            }
+          }
+        },
+        "required": ["shortCode", "originalUrl", "totalClicks", "uniqueClicks", "createdAt"]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Mensagem de erro",
+            "example": "URL inválida"
+          },
+          "message": {
+            "type": "string",
+            "description": "Descrição detalhada do erro",
+            "example": "A URL fornecida não é válida. Certifique-se de incluir o protocolo (http:// ou https://)"
+          },
+          "statusCode": {
+            "type": "integer",
+            "description": "Código de status HTTP",
+            "example": 400
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp do erro",
+            "example": "2025-10-04T10:30:00Z"
+          }
+        },
+        "required": ["error", "statusCode", "timestamp"]
+      }
+    },
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Chave de API para autenticação (opcional para uso futuro)"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Health",
+      "description": "Endpoints de verificação de saúde da API"
+    },
+    {
+      "name": "URL",
+      "description": "Operações relacionadas ao encurtamento de URLs"
+    },
+    {
+      "name": "Statistics",
+      "description": "Estatísticas e analytics das URLs encurtadas"
+    }
+  ]
+}

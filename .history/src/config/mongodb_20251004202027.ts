@@ -1,0 +1,12 @@
+import mongoose from 'mongoose'
+
+async function connectDb() {
+  try {
+    mongoose.connect(process.env.MONGO_URI as string, {
+      serverSelectionTimeoutMS: 5000,
+    })
+  } catch (err) {
+    console.error('Erro ao conectar no MongoDB', err)
+  }
+}
+export default connectDb

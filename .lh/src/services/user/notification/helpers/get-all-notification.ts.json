@@ -1,0 +1,26 @@
+{
+    "sourceFile": "src/services/user/notification/helpers/get-all-notification.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1759925243483,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759925272051,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -4,15 +4,14 @@\n   BadRequestError,\n   NotFoundError,\n   ZodErrorRequest,\n } from '../../../../controllers/erros/http-erros'\n-import { FindUserServiceHelper } from '../../helpers/find-user'\n \n-export interface CreateNotificationParams {\n+export interface GetAllNotificationParams {\n   userId?: string\n }\n \n-export async function createNotificationHelper({ userId }: CreateNotificationParams) {\n+export async function getAllNotificationHelper({ userId }: GetAllNotificationParams) {\n   try {\n     const notification = await NotificationModel.find({ userId }).lean().exec()\n \n     return notification\n"
+                },
+                {
+                    "date": 1759925281544,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,6 +1,6 @@\n import z, { ZodError } from 'zod'\n-import { NotificationModel, type } from '../../../../models/user/notification-schema'\n+import { NotificationModel } from '../../../../models/user/notification-schema'\n import {\n   BadRequestError,\n   NotFoundError,\n   ZodErrorRequest,\n"
+                }
+            ],
+            "date": 1759925243483,
+            "name": "Commit-0",
+            "content": "import z, { ZodError } from 'zod'\nimport { NotificationModel, type INotification } from '../../../../models/user/notification-schema'\nimport {\n  BadRequestError,\n  NotFoundError,\n  ZodErrorRequest,\n} from '../../../../controllers/erros/http-erros'\nimport { FindUserServiceHelper } from '../../helpers/find-user'\n\nexport interface CreateNotificationParams {\n  userId?: string\n  \n}\n\nexport async function createNotificationHelper({\n  userId,\n  \n}: CreateNotificationParams) {\n  try {\n   \n    const notification = await NotificationModel.find({ userId }).lean().exec()\n\n   \n\n    return notification\n  } catch (error: any) {\n    if (error instanceof BadRequestError) throw new BadRequestError(error.message)\n    if (error instanceof NotFoundError) throw new NotFoundError(error.message)\n    if (error instanceof ZodError) throw new ZodErrorRequest(error)\n  }\n}\n"
+        }
+    ]
+}

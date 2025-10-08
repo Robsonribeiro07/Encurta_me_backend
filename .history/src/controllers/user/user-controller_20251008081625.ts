@@ -1,0 +1,28 @@
+import { Body, Controller, Post, Route, Tags, Request, SuccessResponse, Response } from 'tsoa'
+import { UserService } from '../../services/user/user-service'
+import type { IUserSchema } from '../../models/user/user-schema'
+import type { ClerkWebhookPayload } from './models/user-create-with-webook'
+
+@Route('user')
+@Tags('Users')
+export class UserController extends Controller {
+  private userService: UserService = new UserService()
+
+  @Post('/create')
+  @SuccessResponse('201', 'Created')
+  @Response('400', 'Email and ID are required')
+  @Response('401', 'Emails is ready registered')
+  public async createUser(@Body() body: IUserSchema) {
+    this.setStatus(201)
+    return await this.userService.createUser(body)
+  }
+  @Post('/create-with-clerk-webhook')
+  @SuccessResponse('201', 'Created')
+  public async createUserWithClerkWebhook(@Body() body: ClerkWebhookPayload) {
+    this.setStatus(201)
+    return await this.userService.createUserWithClerkWebhook({
+      email: body.data.email_addresses?.[0]?.email_address!,
+      id: body.data.id,
+    })
+  }
+}

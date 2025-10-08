@@ -1,0 +1,24 @@
+import { Body, Controller, Route, Tags, Request, Patch } from 'tsoa'
+import { ShortenActionsService } from '../../services/shortened/Actions/action-shorten-service'
+import type {
+  IEditShortenParams,
+  IEditShortenParamsBody,
+} from '../../services/shortened/Actions/helpers/edit-shorten-service'
+import type { AuthenticatedRequest } from '../../middleware/auth-middlaware'
+
+@Route('links/update')
+@Tags('Links')
+export class ActionsShortenController extends Controller {
+  private shortenActionsService = new ShortenActionsService()
+
+  @Patch('/shorten')
+  public async updateShortLink(
+    @Body() body: IEditShortenParamsBody,
+    @Request() req: AuthenticatedRequest,
+  ) {
+    return await this.shortenActionsService.updateShorten({
+      ...body,
+      userId: req.userId!,
+    })
+  }
+}

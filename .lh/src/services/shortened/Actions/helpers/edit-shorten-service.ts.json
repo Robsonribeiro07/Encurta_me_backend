@@ -1,0 +1,26 @@
+{
+    "sourceFile": "src/services/shortened/Actions/helpers/edit-shorten-service.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1759876865732,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759876918647,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,5 +1,6 @@\n import { BadRequestError } from '../../../../controllers/erros/http-erros'\n+import { ShortenedUrlModel } from '../../../../models/shortened_urls-schema'\n \n export interface IEditShortenParams {\n   shortenId: string\n   userId: string\n@@ -14,5 +15,9 @@\n export async function EditShortenService({ shortenId, userId, newData }: IEditShortenParams) {\n   // Implementation for editing a shortened URL\n   // This is a placeholder implementation\n   if (!shortenId || !userId || !newData) throw new BadRequestError('Invalid parameters')\n+\n+  try {\n+    const shortenUrl = await ShortenedUrlModel.findOne({ id: shortenId, userId }).exec()\n+  }\n }\n"
+                },
+                {
+                    "date": 1759877003154,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -17,7 +17,10 @@\n   // This is a placeholder implementation\n   if (!shortenId || !userId || !newData) throw new BadRequestError('Invalid parameters')\n \n   try {\n-    const shortenUrl = await ShortenedUrlModel.findOne({ id: shortenId, userId }).exec()\n+    const shortenUrl = await ShortenedUrlModel.findOneAndUpdate({ id: shortenId, userId }, newData, { new: true }).exec()\n+    if (!shortenUrl) throw new BadRequestError('Shortened URL not found')\n+\n+\n   }\n }\n"
+                }
+            ],
+            "date": 1759876865732,
+            "name": "Commit-0",
+            "content": "import { BadRequestError } from \"../../../../controllers/erros/http-erros\"\n\nexport interface IEditShortenParams {\n    shortenId: string\n    userId: string\n    newData: {\n        originalUrl?: string\n        customUrl?: string\n        expiresAt?: Date\n        status?: 'active' | 'inactive' | 'pending' | 'expired'\n    }\n}\n\nexport async function EditShortenService({ shortenId, userId, newData }: IEditShortenParams) {\n    // Implementation for editing a shortened URL\n    // This is a placeholder implementation\n   if(!shortenId || !userId || !newData ) throw new BadRequestError('Invalid parameters')\n}"
+        }
+    ]
+}

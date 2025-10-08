@@ -1,0 +1,38 @@
+{
+    "sourceFile": "src/server.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 5,
+            "patches": [
+                {
+                    "date": 1759874031237,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759919605154,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -5,9 +5,9 @@\n import cors from 'cors'\n import { RegisterRoutes } from './routes/routes'\n import connectDb from './config/mongodb'\n import { errorHandler } from './middleware/error-handler'\n-import RedirectRouter from './redirect'\n+import RedirectRouter from './controllers/redirect'\n import { authMiddleware } from './middleware/auth-middlaware'\n \n dotenv.config()\n \n"
+                },
+                {
+                    "date": 1759919730778,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -5,9 +5,8 @@\n import cors from 'cors'\n import { RegisterRoutes } from './routes/routes'\n import connectDb from './config/mongodb'\n import { errorHandler } from './middleware/error-handler'\n-import RedirectRouter from './controllers/redirect'\n import { authMiddleware } from './middleware/auth-middlaware'\n \n dotenv.config()\n \n@@ -19,9 +18,8 @@\n   }),\n )\n app.use(express.json())\n \n-app.use('/', RedirectRouter)\n app.use('/api/docs', SwaggerUi.serve, SwaggerUi.setup(SwaggerSpec))\n \n const apiRoute = express.Router()\n \n"
+                },
+                {
+                    "date": 1759919985449,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -6,8 +6,9 @@\n import { RegisterRoutes } from './routes/routes'\n import connectDb from './config/mongodb'\n import { errorHandler } from './middleware/error-handler'\n import { authMiddleware } from './middleware/auth-middlaware'\n+import { RedirectController } from './controllers/redirect-controller'\n \n dotenv.config()\n \n const app = express()\n@@ -20,8 +21,10 @@\n app.use(express.json())\n \n app.use('/api/docs', SwaggerUi.serve, SwaggerUi.setup(SwaggerSpec))\n \n+const publicRouter = express.Router()\n+publicRouter.get('/:shortnedURL', (req, res, next) => RedirectController.prototype.redirect(req, res, next))\n const apiRoute = express.Router()\n \n apiRoute.use(authMiddleware)\n \n"
+                },
+                {
+                    "date": 1759920002494,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -22,11 +22,9 @@\n \n app.use('/api/docs', SwaggerUi.serve, SwaggerUi.setup(SwaggerSpec))\n \n const publicRouter = express.Router()\n-publicRouter.get('/:shortnedURL', (req, res, next) =>\n-  RedirectController.prototype.redirect(req, res, next),\n-)\n+publicRouter.get('/:shortnedURL', (req, res, next) => RedirectController.prototype.redirect(req.params.shortnedURL))\n const apiRoute = express.Router()\n \n apiRoute.use(authMiddleware)\n \n"
+                },
+                {
+                    "date": 1759920014535,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -25,8 +25,9 @@\n const publicRouter = express.Router()\n publicRouter.get('/:shortnedURL', (req, res, next) =>\n   RedirectController.prototype.redirect(req.params.shortnedURL),\n )\n+app.use('/', publicRouter)\n const apiRoute = express.Router()\n \n apiRoute.use(authMiddleware)\n \n"
+                }
+            ],
+            "date": 1759874031237,
+            "name": "Commit-0",
+            "content": "import express from 'express'\nimport dotenv from 'dotenv'\nimport SwaggerSpec from './routes/swagger/swagger.json'\nimport SwaggerUi from 'swagger-ui-express'\nimport cors from 'cors'\nimport { RegisterRoutes } from './routes/routes'\nimport connectDb from './config/mongodb'\nimport { errorHandler } from './middleware/error-handler'\nimport RedirectRouter from './redirect'\nimport { authMiddleware } from './middleware/auth-middlaware'\n\ndotenv.config()\n\nconst app = express()\napp.use(\n  cors({\n    origin: '*',\n    allowedHeaders: ['Content-Type', 'Authorization', 'Svix-Signature'],\n  }),\n)\napp.use(express.json())\n\napp.use('/', RedirectRouter)\napp.use('/api/docs', SwaggerUi.serve, SwaggerUi.setup(SwaggerSpec))\n\nconst apiRoute = express.Router()\n\napiRoute.use(authMiddleware)\n\nRegisterRoutes(apiRoute)\n\napp.use('/api', apiRoute)\n\napp.use(errorHandler)\n\nawait connectDb()\napp.listen(process.env.PORT, () => {\n  console.log('✅ Server running on port', process.env.PORT)\n  console.log('📘 Docs disponíveis em /docs')\n})\n"
+        }
+    ]
+}

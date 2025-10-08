@@ -1,0 +1,30 @@
+import { BadRequestError } from '../../../controllers/erros/http-erros'
+import { ShortenedUrlModel, type IShortenedUrlSchema } from '../../../models/shortened_urls-schema'
+
+interface IGetAllShortenProps {
+  userId: string
+  page?: number
+  limit?: number
+}
+
+export async function GetAllShortenHelper({
+  userId,
+  page = 1,
+  limit = 10,
+}: IGetAllShortenProps): Promise<IShortenedUrlSchema[]> {
+  if (!userId) throw new BadRequestError('User ID is required')
+
+  try {
+    const shortenedUrls = await ShortenedUrlModel.find({ userId })
+      .skip((page - 1) * limit)
+      .limit(limit)
+      .lean()
+
+    const total = await ShortenedUrlModel.countDocuments()
+
+    return shortenedUrls
+  } catch (error) {
+    if (error instanceof BadRequestError) throw error
+    throw new BadRequestError('Error fetching shortened URLs')
+  }
+}

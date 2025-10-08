@@ -1,0 +1,30 @@
+{
+    "sourceFile": "src/services/user/notification/helpers/create-notifcation.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 3,
+            "patches": [
+                {
+                    "date": 1759922325627,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759922607072,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,7 +1,8 @@\n import z from 'zod'\n import { NotificationModel, type INotification } from '../../../../models/user/notification-schema'\n import { BadRequestError } from '../../../../controllers/erros/http-erros'\n+import { FindUserServiceHelper } from '../../helpers/find-user'\n \n interface CreateNotificationParams {\n   userId: string\n   message: string\n@@ -24,10 +25,15 @@\n   title,\n   link,\n }: CreateNotificationParams) {\n   try {\n+\n     ValidCreateNotirficationParams.parse({ userId, message, type, title, link })\n \n+    const userData = await FindUserServiceHelper({ id: userId })\n+\n+     \n+\n     const newNotification = await NotificationModel.create({\n       userId,\n       message,\n       type,\n"
+                },
+                {
+                    "date": 1759922616883,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,7 +1,7 @@\n import z from 'zod'\n import { NotificationModel, type INotification } from '../../../../models/user/notification-schema'\n-import { BadRequestError } from '../../../../controllers/erros/http-erros'\n+import { BadRequestError, NotFoundError } from '../../../../controllers/erros/http-erros'\n import { FindUserServiceHelper } from '../../helpers/find-user'\n \n interface CreateNotificationParams {\n   userId: string\n@@ -29,8 +29,10 @@\n     ValidCreateNotirficationParams.parse({ userId, message, type, title, link })\n \n     const userData = await FindUserServiceHelper({ id: userId })\n \n+    if (!userData) throw new NotFoundError('User not found')\n+\n     const newNotification = await NotificationModel.create({\n       userId,\n       message,\n       type,\n"
+                },
+                {
+                    "date": 1759922665656,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -29,9 +29,8 @@\n     ValidCreateNotirficationParams.parse({ userId, message, type, title, link })\n \n     const userData = await FindUserServiceHelper({ id: userId })\n \n-    if (!userData) throw new NotFoundError('User not found')\n \n     const newNotification = await NotificationModel.create({\n       userId,\n       message,\n"
+                }
+            ],
+            "date": 1759922325627,
+            "name": "Commit-0",
+            "content": "import z from 'zod'\nimport { NotificationModel, type INotification } from '../../../../models/user/notification-schema'\nimport { BadRequestError } from '../../../../controllers/erros/http-erros'\n\ninterface CreateNotificationParams {\n  userId: string\n  message: string\n  type?: 'info' | 'success' | 'warning' | 'error'\n  title?: string\n  link?: string\n}\nconst ValidCreateNotirficationParams = z.object({\n  userId: z.string().min(1, 'userId is required'),\n  message: z.string().min(1, 'message is required'),\n  type: z.enum(['info', 'success', 'warning', 'error']).optional(),\n  title: z.string().optional(),\n  link: z.string().url().optional(),\n})\n\nexport async function createNotificationHelper({\n  userId,\n  message,\n  type = 'info',\n  title,\n  link,\n}: CreateNotificationParams) {\n  try {\n    ValidCreateNotirficationParams.parse({ userId, message, type, title, link })\n\n    const newNotification = await NotificationModel.create({\n      userId,\n      message,\n      type,\n      title,\n      link,\n      read: false,\n      createdAt: new Date(),\n    })\n\n    return newNotification.toObject()\n  } catch (error: any) {\n    if (error instanceof BadRequestError) throw new BadRequestError(error.message)\n\n    if (error.name === 'ZodError')\n      throw new BadRequestError(error.issues.map((e: any) => e.message).join(', '))\n  }\n}\n"
+        }
+    ]
+}

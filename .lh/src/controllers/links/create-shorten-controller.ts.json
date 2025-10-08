@@ -1,0 +1,30 @@
+{
+    "sourceFile": "src/controllers/links/create-shorten-controller.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 3,
+            "patches": [
+                {
+                    "date": 1759840061594,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759867665096,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,8 +1,9 @@\n-import { Body, Controller, Get, Post, Route, Tags, Request } from 'tsoa'\n+import { Body, Controller, Get, Post, Route, Tags, Request, Query } from 'tsoa'\n import { ShortenService } from '../../services/shortened/shortten-service'\n import type { ICreateNewShortenParams } from '../../services/shortened/helpers/create-new-shorten'\n import type { AuthenticatedRequest } from '../../middleware/auth-middlaware'\n+import type { IGetAllShortenProps } from '../../services/shortened/helpers/get-all-shorten'\n \n @Route('links')\n @Tags('Links')\n export class CreateShortenController extends Controller {\n@@ -15,10 +16,16 @@\n   ) {\n     return await this.shortenService.createShorten({ ...body, userId: req.userId })\n   }\n   @Get('/all-shorten')\n-  public async getAllShorten(@Request() req: AuthenticatedRequest) {\n-    return await this.shortenService.getAllShorten(req.userId!)\n+  public async getAllShorten(\n+    @Request() req: AuthenticatedRequest,\n+    @Query() page: IGetAllShortenProps) {\n+    return await this.shortenService.getAllShorten({\n+      userId: req.userId!,\n+      page: page.page,\n+      limit: page.limit\n+    })\n   }\n   @Get('/statistics/last-month')\n   public async getStatisticsLastMonth(@Request() req: AuthenticatedRequest) {\n     return await this.shortenService.getStatisticsLastMonth(req.userId!)\n"
+                },
+                {
+                    "date": 1759867708320,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -18,14 +18,14 @@\n   }\n   @Get('/all-shorten')\n   public async getAllShorten(\n     @Request() req: AuthenticatedRequest,\n-    @Query() page: IGetAllShortenProps,\n+    @Query() query: IGetAllShortenProps,\n   ) {\n     return await this.shortenService.getAllShorten({\n       userId: req.userId!,\n-      page: page.page,\n-      limit: page.limit,\n+      page: query.page,\n+      limit: query.limit,\n     })\n   }\n   @Get('/statistics/last-month')\n   public async getStatisticsLastMonth(@Request() req: AuthenticatedRequest) {\n"
+                },
+                {
+                    "date": 1759867853550,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -18,14 +18,15 @@\n   }\n   @Get('/all-shorten')\n   public async getAllShorten(\n     @Request() req: AuthenticatedRequest,\n-    @Query() query: IGetAllShortenProps,\n+    @Query() page: number,\n+    @Query() limit: number,\n   ) {\n     return await this.shortenService.getAllShorten({\n       userId: req.userId!,\n-      page: query.page,\n-      limit: query.limit,\n+      page,\n+      limit ,\n     })\n   }\n   @Get('/statistics/last-month')\n   public async getStatisticsLastMonth(@Request() req: AuthenticatedRequest) {\n"
+                }
+            ],
+            "date": 1759840061594,
+            "name": "Commit-0",
+            "content": "import { Body, Controller, Get, Post, Route, Tags, Request } from 'tsoa'\nimport { ShortenService } from '../../services/shortened/shortten-service'\nimport type { ICreateNewShortenParams } from '../../services/shortened/helpers/create-new-shorten'\nimport type { AuthenticatedRequest } from '../../middleware/auth-middlaware'\n\n@Route('links')\n@Tags('Links')\nexport class CreateShortenController extends Controller {\n  private shortenService = new ShortenService()\n\n  @Post('/shorten')\n  public async createShortLink(\n    @Body() body: ICreateNewShortenParams,\n    @Request() req: AuthenticatedRequest,\n  ) {\n    return await this.shortenService.createShorten({ ...body, userId: req.userId })\n  }\n  @Get('/all-shorten')\n  public async getAllShorten(@Request() req: AuthenticatedRequest) {\n    return await this.shortenService.getAllShorten(req.userId!)\n  }\n  @Get('/statistics/last-month')\n  public async getStatisticsLastMonth(@Request() req: AuthenticatedRequest) {\n    return await this.shortenService.getStatisticsLastMonth(req.userId!)\n  }\n}\n"
+        }
+    ]
+}

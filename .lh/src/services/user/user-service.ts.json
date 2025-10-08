@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/services/user/user-service.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759921455525,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759921455525,
+            "name": "Commit-0",
+            "content": "import type { IUserSchema } from '../../models/user/user-schema'\nimport { CreateUserService } from './helpers/create-user'\n\nexport class UserService {\n  async createUser({ email, id }: IUserSchema) {\n    return await CreateUserService({ email, id })\n  }\n  async createUserWithClerkWebhook({ email, id }: IUserSchema) {\n    return await CreateUserService({ email, id })\n  }\n}\n"
+        }
+    ]
+}

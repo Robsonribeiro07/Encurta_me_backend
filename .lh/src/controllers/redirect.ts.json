@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/controllers/redirect.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759919605152,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759919605152,
+            "name": "Commit-0",
+            "content": "import { Router } from 'express'\nimport { ShortenedUrlModel } from '../models/shortened_urls-schema'\n\nconst RedirectRouter = Router()\n\nRedirectRouter.get('/:shortenedUrl', async (req, res) => {\n  const { shortenedUrl } = req.params\n\n  try {\n    const urlDoc = await ShortenedUrlModel.findOne({ shortenedUrl }).exec()\n    if (!urlDoc) return res.redirect('https://encurta.me')\n\n    urlDoc.clicks += 1\n    await urlDoc.save()\n\n    return res.redirect(urlDoc.originalUrl)\n  } catch (error) {\n    console.error('Error during redirection:', error)\n    return res.status(500).json({ message: 'Internal server error' })\n  }\n})\nexport default RedirectRouter\n"
+        }
+    ]
+}

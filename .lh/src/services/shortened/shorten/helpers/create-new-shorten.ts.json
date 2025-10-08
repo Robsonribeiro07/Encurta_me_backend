@@ -1,0 +1,22 @@
+{
+    "sourceFile": "src/services/shortened/shorten/helpers/create-new-shorten.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1759876642929,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759921455658,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,7 +1,7 @@\n import { BadRequestError } from '../../../../controllers/erros/http-erros'\n import { ShortenedUrlModel } from '../../../../models/shortened_urls-schema'\n-import { UserModel } from '../../../../models/user-schema'\n+import { UserModel } from '../../../../models/user/user-schema'\n import { v4 as uuidv4 } from 'uuid'\n import { isValidSlug } from '../../../../utils/valid-slug'\n \n export interface ICreateNewShortenParams {\n"
+                }
+            ],
+            "date": 1759876642929,
+            "name": "Commit-0",
+            "content": "import { BadRequestError } from '../../../../controllers/erros/http-erros'\nimport { ShortenedUrlModel } from '../../../../models/shortened_urls-schema'\nimport { UserModel } from '../../../../models/user-schema'\nimport { v4 as uuidv4 } from 'uuid'\nimport { isValidSlug } from '../../../../utils/valid-slug'\n\nexport interface ICreateNewShortenParams {\n  originalUrl?: string\n  userId?: string\n  customUrl?: string\n  expiresAt?: string\n}\n\nexport type ShortenedUrlOutput = {\n  id: string\n  originalUrl: string\n  shortenedUrl: string\n  userId: string\n  clicks: number\n}\n\nexport async function createNewShortenHelper({\n  originalUrl,\n  customUrl,\n  userId,\n  expiresAt,\n}: ICreateNewShortenParams): Promise<ShortenedUrlOutput> {\n  if (!originalUrl || !userId) throw new BadRequestError('URL and User ID are required')\n\n  if (customUrl && !isValidSlug(customUrl))\n    throw new BadRequestError(\n      'Custom URL is not valid. It should contain only letters, numbers, hyphens, and underscores.',\n    )\n\n  const existingShortUrl = await ShortenedUrlModel.findOne({\n    shortenedUrl: customUrl,\n  }).exec()\n\n  if (existingShortUrl) throw new BadRequestError('Custom URL already in use')\n  try {\n    const user = await UserModel.findOne({ id: userId }).exec()\n    if (!user) throw new BadRequestError('User not found')\n\n    const slug = Math.random().toString(36).substring(2, 8)\n    const id = uuidv4()\n\n    const shortenedUrlDoc = await ShortenedUrlModel.create({\n      id,\n      originalUrl,\n      shortenedUrl: customUrl || slug,\n      userId: user.id,\n      clicks: 0,\n      expiresAt: expiresAt ? new Date(expiresAt) : undefined,\n    })\n\n    return shortenedUrlDoc.toObject()\n  } catch (error) {\n    if (error instanceof BadRequestError) throw error\n    throw new BadRequestError('Error creating shortened URL')\n  }\n}\n"
+        }
+    ]
+}

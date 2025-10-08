@@ -1,0 +1,30 @@
+{
+    "sourceFile": "src/controllers/erros/http-erros.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 3,
+            "patches": [
+                {
+                    "date": 1759922506781,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759922519224,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -15,5 +15,5 @@\n export class NotFoundError extends HttpError {\n   constructor(message: string) {\n     super(404, message)\n   }\n-}\n\\ No newline at end of file\n+}\n"
+                },
+                {
+                    "date": 1759924074437,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -16,4 +16,14 @@\n   constructor(message: string) {\n     super(404, message)\n   }\n }\n+export class ZodError extends HttpError {\n+   constructor(error: { issues: any[] }) {\n+     const message = error.issues.map((issues: any) => {\n+          const path = issues.path.join(', ')\n+          const message = issues.message\n+          return `${path}: ${message}`\n+     }).join(', ')\n+     super(400, message)\n+   }\n+}\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1759924128229,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -16,9 +16,9 @@\n   constructor(message: string) {\n     super(404, message)\n   }\n }\n-export class ZodError extends HttpError {\n+export class ZodErrorRequest extends HttpError {\n   constructor(error: { issues: any[] }) {\n     const message = error.issues\n       .map((issues: any) => {\n         const path = issues.path.join(', ')\n"
+                }
+            ],
+            "date": 1759922506781,
+            "name": "Commit-0",
+            "content": "export class HttpError extends Error {\n  statusCode: number\n\n  constructor(statusCode: number, message: string) {\n    super(message)\n    this.statusCode = statusCode\n  }\n}\nexport class BadRequestError extends HttpError {\n  constructor(message: string) {\n    super(400, message)\n  }\n}\n\nexport class NotFoundError extends HttpError {\n  constructor(message: string) {\n    super(404, message)\n  }\n}"
+        }
+    ]
+}

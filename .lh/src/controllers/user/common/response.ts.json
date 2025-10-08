@@ -1,0 +1,22 @@
+{
+    "sourceFile": "src/controllers/user/common/response.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1759874622822,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759874672005,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,11 +1,13 @@\n+import { create } from 'domain'\n import { Response } from 'tsoa'\n \n export const CommonResponses = {\n   BadRequest: () => Response('400', 'Bad Request'),\n   Unauthorized: () => Response('401', 'Unauthorized'),\n   NotFound: () => Response('404', 'Not Found'),\n   InternalError: () => Response('500', 'Internal Server Error'),\n+  created: () => Response('201', 'Created'),\n }\n \n export const UserResponses = {\n   MissingFields: () => Response('400', 'Email and ID are required'),\n"
+                }
+            ],
+            "date": 1759874622822,
+            "name": "Commit-0",
+            "content": "import { Response } from 'tsoa'\n\nexport const CommonResponses = {\n  BadRequest: () => Response('400', 'Bad Request'),\n  Unauthorized: () => Response('401', 'Unauthorized'),\n  NotFound: () => Response('404', 'Not Found'),\n  InternalError: () => Response('500', 'Internal Server Error'),\n}\n\nexport const UserResponses = {\n  MissingFields: () => Response('400', 'Email and ID are required'),\n  EmailExists: () => Response('401', 'Email already exists'),\n}\n"
+        }
+    ]
+}

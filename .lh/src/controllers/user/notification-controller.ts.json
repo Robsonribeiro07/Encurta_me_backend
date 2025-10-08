@@ -1,0 +1,42 @@
+{
+    "sourceFile": "src/controllers/user/notification-controller.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 6,
+            "patches": [
+                {
+                    "date": 1759922230923,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759922309977,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,27 +1,16 @@\n import { Body, Controller, Post, Route, Tags, Request, SuccessResponse, Response } from 'tsoa'\n-import { UserService } from '../../services/user/user-service'\n-import type { IUserSchema } from '../../models/user/user-schema'\n-import type { ClerkWebhookPayload } from './models/user-create-with-webook'\n-import { NotificationService } from '../../services/user/notification/notification-service'\n+import { NotificationService, type CreateNotificationParams } from '../../services/user/notification/notification-service'\n \n @Route('user/notification')\n @Tags('Users')\n-export class UserController extends Controller {\n-  private userService: UserService = new NotificationService()\n+export class NotificationServiceController extends Controller {\n+  private NotificationService: NotificationService = new NotificationService()\n \n   @Post('/create')\n   @SuccessResponse('201', 'Created')\n-  public async createUser(@Body() body: IUserSchema) {\n+  public async createUser(@Body() body: CreateNotificationParams) {\n     this.setStatus(201)\n-    return await this.userService.createUser(body)\n+    return await this.NotificationService.createNotification(body)\n   }\n-  @Post('/create-with-clerk-webhook')\n-  @SuccessResponse('201', 'Created')\n-  public async createUserWithClerkWebhook(@Body() body: ClerkWebhookPayload) {\n-    this.setStatus(201)\n-    return await this.userService.createUserWithClerkWebhook({\n-      email: body.data.email_addresses?.[0]?.email_address!,\n-      id: body.data.id,\n-    })\n-  }\n+\n }\n"
+                },
+                {
+                    "date": 1759922327885,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,6 +1,9 @@\n import { Body, Controller, Post, Route, Tags, Request, SuccessResponse, Response } from 'tsoa'\n-import { NotificationService, type CreateNotificationParams } from '../../services/user/notification/notification-service'\n+import {\n+  NotificationService,\n+  type CreateNotificationParams,\n+} from '../../services/user/notification/notification-service'\n \n @Route('user/notification')\n @Tags('Users')\n export class NotificationServiceController extends Controller {\n@@ -11,6 +14,5 @@\n   public async createUser(@Body() body: CreateNotificationParams) {\n     this.setStatus(201)\n     return await this.NotificationService.createNotification(body)\n   }\n-\n }\n"
+                },
+                {
+                    "date": 1759923041353,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,9 +1,9 @@\n import { Body, Controller, Post, Route, Tags, Request, SuccessResponse, Response } from 'tsoa'\n import {\n   NotificationService,\n-  type CreateNotificationParams,\n } from '../../services/user/notification/notification-service'\n+import type { CreateNotificationParams } from '../../services/user/notification/helpers/create-notifcation'\n \n @Route('user/notification')\n @Tags('Users')\n export class NotificationServiceController extends Controller {\n"
+                },
+                {
+                    "date": 1759923752800,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -8,9 +8,9 @@\n   private NotificationService: NotificationService = new NotificationService()\n \n   @Post('/create')\n   @SuccessResponse('201', 'Created')\n-  public async createUser(@Body() body: CreateNotificationParams) {\n+  public async createNotification(@Body() body: CreateNotificationParams) {\n     this.setStatus(201)\n     return await this.NotificationService.createNotification(body)\n   }\n }\n"
+                },
+                {
+                    "date": 1759925355749,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,5 +1,5 @@\n-import { Body, Controller, Post, Route, Tags, Request, SuccessResponse, Response } from 'tsoa'\n+import { Body, Controller, Post, Route, Tags, Request, SuccessResponse, Response, Get } from 'tsoa'\n import { NotificationService } from '../../services/user/notification/notification-service'\n import type { CreateNotificationParams } from '../../services/user/notification/helpers/create-notifcation'\n \n @Route('user/notification')\n@@ -12,5 +12,11 @@\n   public async createNotification(@Body() body: CreateNotificationParams) {\n     this.setStatus(201)\n     return await this.NotificationService.createNotification(body)\n   }\n+  @Get('/all')\n+  public async getAllNotifications(@Request() req: any) {\n+    const userId = req.user.id\n+    return await this.NotificationService.getAllNotifications({ userId })\n+  }\n+\n }\n"
+                },
+                {
+                    "date": 1759925488704,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,7 +1,8 @@\n import { Body, Controller, Post, Route, Tags, Request, SuccessResponse, Response, Get } from 'tsoa'\n import { NotificationService } from '../../services/user/notification/notification-service'\n import type { CreateNotificationParams } from '../../services/user/notification/helpers/create-notifcation'\n+import type { AuthenticatedRequest } from '../../middleware/auth-middlaware'\n \n @Route('user/notification')\n @Tags('Users')\n export class NotificationServiceController extends Controller {\n@@ -13,9 +14,9 @@\n     this.setStatus(201)\n     return await this.NotificationService.createNotification(body)\n   }\n   @Get('/all')\n-  public async getAllNotifications(@Request() req: any) {\n+  public async getAllNotifications(@Request() req: AuthenticatedRequest) {\n     const userId = req.user.id\n     return await this.NotificationService.getAllNotifications({ userId })\n   }\n }\n"
+                }
+            ],
+            "date": 1759922230923,
+            "name": "Commit-0",
+            "content": "import { Body, Controller, Post, Route, Tags, Request, SuccessResponse, Response } from 'tsoa'\nimport { UserService } from '../../services/user/user-service'\nimport type { IUserSchema } from '../../models/user/user-schema'\nimport type { ClerkWebhookPayload } from './models/user-create-with-webook'\nimport { NotificationService } from '../../services/user/notification/notification-service'\n\n@Route('user/notification')\n@Tags('Users')\nexport class UserController extends Controller {\n  private userService: UserService = new NotificationService()\n\n  @Post('/create')\n  @SuccessResponse('201', 'Created')\n  public async createUser(@Body() body: IUserSchema) {\n    this.setStatus(201)\n    return await this.userService.createUser(body)\n  }\n  @Post('/create-with-clerk-webhook')\n  @SuccessResponse('201', 'Created')\n  public async createUserWithClerkWebhook(@Body() body: ClerkWebhookPayload) {\n    this.setStatus(201)\n    return await this.userService.createUserWithClerkWebhook({\n      email: body.data.email_addresses?.[0]?.email_address!,\n      id: body.data.id,\n    })\n  }\n}\n"
+        }
+    ]
+}

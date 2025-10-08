@@ -1,0 +1,26 @@
+{
+    "sourceFile": "src/middleware/auth-middlaware.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1759840746298,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759840801095,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -6,9 +6,9 @@\n   userId?: string\n }\n export async function authMiddleware(req: AuthenticatedRequest, res: Response, next: NextFunction) {\n   try {\n-    if (req.headers['insomnia/11.6.1']) {\n+    if (req.headers['User-Agent']?.includes('insomnia/11.6.1')) {\n       console.log('Insomnia request - skipping auth middleware')\n       req.userId = 'user_from_insomnia'\n       return next()\n     }\n"
+                },
+                {
+                    "date": 1759840817372,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -5,8 +5,9 @@\n export interface AuthenticatedRequest extends Request {\n   userId?: string\n }\n export async function authMiddleware(req: AuthenticatedRequest, res: Response, next: NextFunction) {\n+  console.log(req.headers)\n   try {\n     if (req.headers['User-Agent']?.includes('insomnia/11.6.1')) {\n       console.log('Insomnia request - skipping auth middleware')\n       req.userId = 'user_from_insomnia'\n"
+                }
+            ],
+            "date": 1759840746298,
+            "name": "Commit-0",
+            "content": "import { verifyToken } from '@clerk/backend'\nimport type { NextFunction, Request, Response } from 'express'\nimport { BadRequestError } from '../controllers/erros/http-erros'\n\nexport interface AuthenticatedRequest extends Request {\n  userId?: string\n}\nexport async function authMiddleware(req: AuthenticatedRequest, res: Response, next: NextFunction) {\n  try {\n    if(req.headers['insomnia/11.6.1']) {\n      console.log('Insomnia request - skipping auth middleware')\n      req.userId = 'user_from_insomnia'\n      return next()\n    }\n\n    if (req.headers['svix-signature']) {\n      console.log('Webhook request - skipping auth middleware')\n      return next()\n    }\n    const authHeader = req.headers['authorization'] as string | undefined\n\n    if (!authHeader) {\n      throw new BadRequestError('token ausente')\n    }\n\n    const token = authHeader.split(' ')[1]\n    const payload = await verifyToken(token, {\n      secretKey: process.env.CLERK_SECRET_KEY as string,\n    })\n\n    if (!payload) {\n      throw new BadRequestError('token inválido')\n    }\n\n    req.userId = payload.sub\n\n    next()\n  } catch (error) {\n    return res.status(401).json({ message: 'Token inválido' })\n  }\n}\n"
+        }
+    ]
+}

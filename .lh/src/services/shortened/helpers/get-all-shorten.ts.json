@@ -1,0 +1,30 @@
+{
+    "sourceFile": "src/services/shortened/helpers/get-all-shorten.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 3,
+            "patches": [
+                {
+                    "date": 1759854228392,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759854282033,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -19,8 +19,11 @@\n       .skip((page - 1) * limit)\n       .limit(limit)\n       .lean()\n \n+     const total = await ShortenedUrlModel.countDocuments()\n+\n+\n     return shortenedUrls\n   } catch (error) {\n     if (error instanceof BadRequestError) throw error\n     throw new BadRequestError('Error fetching shortened URLs')\n"
+                },
+                {
+                    "date": 1759854331037,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -6,8 +6,14 @@\n   page?: number\n   limit?: number\n }\n \n+interface IGetAllShortenResult {\n+  shortenedUrls: IShortenedUrlSchema[]\n+  totalPages: number\n+  currentPage: number\n+  totalItems: number\n+}\n export async function GetAllShortenHelper({\n   userId,\n   page = 1,\n   limit = 10,\n@@ -21,9 +27,13 @@\n       .lean()\n \n     const total = await ShortenedUrlModel.countDocuments({ userId })\n \n-    return shortenedUrls\n+    const totalPages = Math.ceil(total / limit)\n+\n+    return {\n+      shortenedUrls,\n+    }\n   } catch (error) {\n     if (error instanceof BadRequestError) throw error\n     throw new BadRequestError('Error fetching shortened URLs')\n   }\n"
+                },
+                {
+                    "date": 1759854336921,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -16,9 +16,9 @@\n export async function GetAllShortenHelper({\n   userId,\n   page = 1,\n   limit = 10,\n-}: IGetAllShortenProps): Promise<IShortenedUrlSchema[]> {\n+}: IGetAllShortenProps): Promise<IGetAllShortenResult> {\n   if (!userId) throw new BadRequestError('User ID is required')\n \n   try {\n     const shortenedUrls = await ShortenedUrlModel.find({ userId })\n"
+                }
+            ],
+            "date": 1759854228392,
+            "name": "Commit-0",
+            "content": "import { BadRequestError } from '../../../controllers/erros/http-erros'\nimport { ShortenedUrlModel, type IShortenedUrlSchema } from '../../../models/shortened_urls-schema'\n\ninterface IGetAllShortenProps {\n  userId: string\n  page?: number\n  limit?: number\n}\n\nexport async function GetAllShortenHelper({\n  userId,\n  page = 1,\n  limit = 10,\n}: IGetAllShortenProps): Promise<IShortenedUrlSchema[]> {\n  if (!userId) throw new BadRequestError('User ID is required')\n\n  try {\n    const shortenedUrls = await ShortenedUrlModel.find({ userId })\n      .skip((page - 1) * limit)\n      .limit(limit)\n      .lean()\n\n    return shortenedUrls\n  } catch (error) {\n    if (error instanceof BadRequestError) throw error\n    throw new BadRequestError('Error fetching shortened URLs')\n  }\n}\n"
+        }
+    ]
+}

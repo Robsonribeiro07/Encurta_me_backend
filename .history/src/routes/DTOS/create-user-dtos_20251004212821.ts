@@ -1,0 +1,3 @@
+interface ICreateUserDTO {
+  email: string
+}

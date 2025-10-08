@@ -1,0 +1,31 @@
+// models/user/notification-schema.ts
+import { Schema, model } from 'mongoose'
+
+export enum NotificationType {
+  INFO = 'info',
+  SUCCESS = 'success',
+  WARNING = 'warning',
+  ERROR = 'error',
+}
+
+export interface INotification {
+  userId: string
+  type: NotificationType
+  title?: string
+  message: string
+  read: boolean
+  createdAt: Date
+  link?: string
+}
+
+const NotificationSchema = new Schema<INotification>({
+  userId: { type: String, required: true, index: true },
+  type: { type: String, enum: Object.values(NotificationType), default: NotificationType.INFO },
+  title: { type: String },
+  message: { type: String, required: true },
+  read: { type: Boolean, default: false },
+  createdAt: { type: Date, default: Date.now },
+  link: { type: String },
+})
+
+export const NotificationModel = model<INotification>('Notification', NotificationSchema)

@@ -1,0 +1,23 @@
+{
+  "entryFile": "src/server.ts",
+  "noImplicitAdditionalProperties": "throw-on-extras",
+  "controllerPathGlobs": ["src/controllers/**/*controller.ts"],
+  "spec": {
+    "outputDirectory": "src/routes/swagger",
+    "specVersion": 3,
+    "basePath": "/api",
+    "name": "API EncurtaMe",
+    "description": "⚠️ Todas as requisições exigem autenticação via token.\n\nCaso a requisição **não seja feita pelo front-end**, envie no header:\n\n`user_from_insomnia: <user_id>`\n\nIsso identifica o usuário no banco de dados e permite acesso via agentes externos (ex: Insomnia, Postman).",
+    "securityDefinitions": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "security": [{ "bearerAuth": [] }]
+  },
+  "routes": {
+    "routesDir": "src/routes"
+  }
+}

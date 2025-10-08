@@ -1,0 +1,26 @@
+{
+    "sourceFile": "src/services/user/helpers/create-user.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1759874331529,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759878949454,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,7 +1,7 @@\n import { HttpError } from '../../../controllers/erros/http-erros'\n import { type IUserSchema, UserModel } from '../../../models/user-schema'\n-import { ValidateUser } from './vaidate-use'\n+import { ValidateUser } from './validade'\n import { ZodError } from 'zod'\n \n export async function CreateUserService({ email, id }: IUserSchema) {\n   if (!email || !id) throw new HttpError(400, 'Email and ID are required')\n"
+                },
+                {
+                    "date": 1759921455549,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,6 +1,6 @@\n import { HttpError } from '../../../controllers/erros/http-erros'\n-import { type IUserSchema, UserModel } from '../../../models/user-schema'\n+import { type IUserSchema, UserModel } from '../../../models/user/user-schema'\n import { ValidateUser } from './validade'\n import { ZodError } from 'zod'\n \n export async function CreateUserService({ email, id }: IUserSchema) {\n"
+                }
+            ],
+            "date": 1759874331529,
+            "name": "Commit-0",
+            "content": "import { HttpError } from '../../../controllers/erros/http-erros'\nimport { type IUserSchema, UserModel } from '../../../models/user-schema'\nimport { ValidateUser } from './vaidate-use'\nimport { ZodError } from 'zod'\n\nexport async function CreateUserService({ email, id }: IUserSchema) {\n  if (!email || !id) throw new HttpError(400, 'Email and ID are required')\n\n  try {\n    const userData = ValidateUser.parse({ email })\n    if (!userData) throw new HttpError(400, 'Invalid user data')\n    const exists = await UserModel.findOne({ email: userData.email }).exec()\n    if (exists) throw new HttpError(401, 'Email already exists')\n\n    const newUser = await UserModel.create({ email: userData.email, id })\n\n    return newUser.toObject()\n  } catch (error: any) {\n    if (error instanceof HttpError) throw error\n\n    if (error instanceof ZodError) {\n      throw new HttpError(400, error.issues.map((e) => e.message).join(', '))\n    }\n  }\n\n  throw new HttpError(500, 'Internal server error')\n}\n"
+        }
+    ]
+}

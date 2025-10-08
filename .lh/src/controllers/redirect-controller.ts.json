@@ -1,0 +1,26 @@
+{
+    "sourceFile": "src/controllers/redirect-controller.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1759919735248,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759919782298,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -4,8 +4,12 @@\n \n @Route('') // raiz, sem /api\n @Tags('Redirect')\n export class RedirectController extends Controller {\n+  /**\n+   * Redireciona para a URL original com base na URL encurtada\n+   * @param shortenedUrl A parte curta da URL\n+   */\n   @Get('{shortenedUrl}')\n   @Response<null>(500, 'Internal server error')\n   public async redirect(@Path() shortenedUrl: string): Promise<void> {\n     try {\n"
+                },
+                {
+                    "date": 1759919921678,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,9 +1,9 @@\n // controllers/RedirectController.ts\n import { Controller, Get, Route, Path, Tags, Response } from 'tsoa'\n import { ShortenedUrlModel } from '../models/shortened_urls-schema'\n \n-@Route('') // raiz, sem /api\n+@Route('') \n @Tags('Redirect')\n export class RedirectController extends Controller {\n   /**\n    * Redireciona para a URL original com base na URL encurtada\n"
+                }
+            ],
+            "date": 1759919735248,
+            "name": "Commit-0",
+            "content": "// controllers/RedirectController.ts\nimport { Controller, Get, Route, Path, Tags, Response } from 'tsoa'\nimport { ShortenedUrlModel } from '../models/shortened_urls-schema'\n\n@Route('') // raiz, sem /api\n@Tags('Redirect')\nexport class RedirectController extends Controller {\n  /**\n   * Redireciona para a URL original com base na URL encurtada\n   * @param shortenedUrl A parte curta da URL\n   */\n  @Get('{shortenedUrl}')\n  @Response<null>(500, 'Internal server error')\n  public async redirect(@Path() shortenedUrl: string): Promise<void> {\n    try {\n      const urlDoc = await ShortenedUrlModel.findOne({ shortenedUrl }).exec()\n\n      if (!urlDoc) {\n        // se não achar, redireciona para encurta.me\n        this.setStatus(302)\n        this.setHeader('Location', 'https://encurta.me')\n        return\n      }\n\n      urlDoc.clicks += 1\n      await urlDoc.save()\n\n      // redireciona para a URL original\n      this.setStatus(302)\n      this.setHeader('Location', urlDoc.originalUrl)\n    } catch (error) {\n      console.error('Error during redirection:', error)\n      this.setStatus(500)\n      return\n    }\n  }\n}\n"
+        }
+    ]
+}

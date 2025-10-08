@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/services/shortened/shorten/shortten-service.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759876758882,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759876758882,
+            "name": "Commit-0",
+            "content": "import { createNewShortenHelper, type ICreateNewShortenParams } from \"./helpers/create-new-shorten\"\nimport { GetAllShortenHelper, type IGetAllShortenProps } from \"./helpers/get-all-shorten\"\nimport { getStaticstLastMonthHelper } from \"./helpers/get-statistics-last-month\"\n\nexport class ShortenService {\n  async createShorten({ originalUrl, userId, customUrl, expiresAt }: ICreateNewShortenParams) {\n    return await createNewShortenHelper({ originalUrl, userId, customUrl, expiresAt })\n  }\n  async getAllShorten({ userId, page, limit, filter }: IGetAllShortenProps) {\n    return await GetAllShortenHelper({ userId, page, limit, filter })\n  }\n  async getStatisticsLastMonth(userId: string) {\n    return await getStaticstLastMonthHelper({ userId })\n  }\n}\n"
+        }
+    ]
+}

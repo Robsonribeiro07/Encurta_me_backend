@@ -1,0 +1,27 @@
+import { ZodError } from 'zod'
+import { NotificationModel } from '../../../../models/user/notification-schema'
+import {
+  BadRequestError,
+  NotFoundError,
+  ZodErrorRequest,
+} from '../../../../controllers/erros/http-erros'
+
+export interface GetAllNotificationParams {
+  userId?: string
+  page?: number
+  limit?: number
+  filter?: 'all' | 'read' | 'unread'
+}
+
+export async function getAllNotificationHelper({ userId }: GetAllNotificationParams) {
+  try {
+    const notification = await NotificationModel.find({ userId }).lean().exec()
+
+    console.log(notification)
+    return notification
+  } catch (error: any) {
+    if (error instanceof BadRequestError) throw new BadRequestError(error.message)
+    if (error instanceof NotFoundError) throw new NotFoundError(error.message)
+    if (error instanceof ZodError) throw new ZodErrorRequest(error)
+  }
+}

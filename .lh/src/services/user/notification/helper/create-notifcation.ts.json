@@ -1,0 +1,26 @@
+{
+    "sourceFile": "src/services/user/notification/helper/create-notifcation.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1759921940187,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759921991609,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,4 +1,5 @@\n+import z from 'zod'\n import { NotificationModel, type INotification } from '../../../../models/user/notification-schema'\n \n interface CreateNotificationParams {\n   userId: string\n@@ -6,8 +7,15 @@\n   type?: 'info' | 'success' | 'warning' | 'error'\n   title?: string\n   link?: string\n }\n+const ValidCreateNotirficationParams = z.object({\n+  userId: z.string().min(1, 'userId is required'),\n+  message: z.string().min(1, 'message is required'),\n+  type: z.enum(['info', 'success', 'warning', 'error']).optional(),\n+  title: z.string().optional(),\n+  link: z.string().url().optional(),\n+})\n \n export async function createNotification({\n   userId,\n   message,\n"
+                },
+                {
+                    "date": 1759922039490,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,6 +1,7 @@\n import z from 'zod'\n import { NotificationModel, type INotification } from '../../../../models/user/notification-schema'\n+import { BadRequestError } from '../../../../controllers/erros/http-erros'\n \n interface CreateNotificationParams {\n   userId: string\n   message: string\n@@ -21,18 +22,26 @@\n   message,\n   type = 'info',\n   title,\n   link,\n-}: CreateNotificationParams): Promise<INotification> {\n-  const notification = new NotificationModel({\n-    userId,\n-    message,\n-    type,\n-    title,\n-    link,\n-    read: false,\n-    createdAt: new Date(),\n-  })\n+}: CreateNotificationParams) {\n+   try {\n+    ValidCreateNotirficationParams.parse({ userId, message, type, title, link })\n \n-  await notification.save()\n-  return notification\n+    const newNotification = await NotificationModel.create({\n+      userId,\n+      message,\n+      type,\n+      title,\n+      link,\n+      read: false,\n+      createdAt: new Date(),\n+    })\n+\n+    return newNotification.toObject()\n+  } catch (error: any) {\n+    if (error instanceof BadRequestError) throw new BadRequestError(error.message)\n+\n+    if (error.name === 'ZodError')\n+      throw new BadRequestError(error.issues.map((e: any) => e.message).join(', '))\n+   }\n }\n"
+                }
+            ],
+            "date": 1759921940187,
+            "name": "Commit-0",
+            "content": "import { NotificationModel, type INotification } from \"../../../../models/user/notification-schema\"\n\ninterface CreateNotificationParams {\n  userId: string\n  message: string\n  type?: 'info' | 'success' | 'warning' | 'error'\n  title?: string\n  link?: string\n}\n\nexport async function createNotification({\n  userId,\n  message,\n  type = 'info',\n  title,\n  link,\n}: CreateNotificationParams): Promise<INotification> {\n  const notification = new NotificationModel({\n    userId,\n    message,\n    type,\n    title,\n    link,\n    read: false,\n    createdAt: new Date(),\n  })\n\n  await notification.save()\n  return notification\n}\n"
+        }
+    ]
+}

@@ -1,0 +1,30 @@
+{
+    "sourceFile": "src/services/shortened/shortten-service.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 3,
+            "patches": [
+                {
+                    "date": 1759840041165,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759867570073,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,14 +1,14 @@\n import { createNewShortenHelper, type ICreateNewShortenParams } from './helpers/create-new-shorten'\n-import { GetAllShortenHelper } from './helpers/get-all-shorten'\n+import { GetAllShortenHelper, type IGetAllShortenProps } from './helpers/get-all-shorten'\n import { getStaticstLastMonthHelper } from './helpers/get-statistics-last-month'\n \n export class ShortenService {\n   async createShorten({ originalUrl, userId, customUrl, expiresAt }: ICreateNewShortenParams) {\n     return await createNewShortenHelper({ originalUrl, userId, customUrl, expiresAt })\n   }\n-  async getAllShorten(userId: string) {\n-    return await GetAllShortenHelper({ userId })\n+  async getAllShorten({ userId, page, limit }: IGetAllShortenProps) {\n+    return await GetAllShortenHelper({ userId, page, limit })\n   }\n   async getStatisticsLastMonth(userId: string) {\n     return await getStaticstLastMonthHelper({ userId })\n   }\n"
+                },
+                {
+                    "date": 1759873371023,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -5,10 +5,10 @@\n export class ShortenService {\n   async createShorten({ originalUrl, userId, customUrl, expiresAt }: ICreateNewShortenParams) {\n     return await createNewShortenHelper({ originalUrl, userId, customUrl, expiresAt })\n   }\n-  async getAllShorten({ userId, page, limit }: IGetAllShortenProps) {\n-    return await GetAllShortenHelper({ userId, page, limit })\n+  async getAllShorten({ userId, page, limit, filter }: IGetAllShortenProps) {\n+    return await GetAllShortenHelper({ userId, page, limit, filter })\n   }\n   async getStatisticsLastMonth(userId: string) {\n     return await getStaticstLastMonthHelper({ userId })\n   }\n"
+                },
+                {
+                    "date": 1759876642931,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,7 +1,7 @@\n-import { createNewShortenHelper, type ICreateNewShortenParams } from './helpers/create-new-shorten'\n-import { GetAllShortenHelper, type IGetAllShortenProps } from './helpers/get-all-shorten'\n-import { getStaticstLastMonthHelper } from './helpers/get-statistics-last-month'\n+import { createNewShortenHelper, type ICreateNewShortenParams } from './shorten/helpers/create-new-shorten'\n+import { GetAllShortenHelper, type IGetAllShortenProps } from './shorten/helpers/get-all-shorten'\n+import { getStaticstLastMonthHelper } from './shorten/helpers/get-statistics-last-month'\n \n export class ShortenService {\n   async createShorten({ originalUrl, userId, customUrl, expiresAt }: ICreateNewShortenParams) {\n     return await createNewShortenHelper({ originalUrl, userId, customUrl, expiresAt })\n"
+                }
+            ],
+            "date": 1759840041164,
+            "name": "Commit-0",
+            "content": "import { createNewShortenHelper, type ICreateNewShortenParams } from './helpers/create-new-shorten'\nimport { GetAllShortenHelper } from './helpers/get-all-shorten'\nimport { getStaticstLastMonthHelper } from './helpers/get-statistics-last-month'\n\nexport class ShortenService {\n  async createShorten({ originalUrl, userId, customUrl, expiresAt }: ICreateNewShortenParams) {\n    return await createNewShortenHelper({ originalUrl, userId, customUrl, expiresAt })\n  }\n  async getAllShorten(userId: string) {\n    return await GetAllShortenHelper({ userId })\n  }\n  async getStatisticsLastMonth(userId: string) {\n    return await getStaticstLastMonthHelper({ userId })\n  }\n}\n"
+        }
+    ]
+}

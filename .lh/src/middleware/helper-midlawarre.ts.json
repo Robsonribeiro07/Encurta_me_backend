@@ -1,0 +1,26 @@
+{
+    "sourceFile": "src/middleware/helper-midlawarre.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1759920470814,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759920480501,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -3,9 +3,9 @@\n   // você pode adicionar outras rotas públicas aqui\n ]\n function isPublicRoute(req: any): boolean {\n   return publicRoutes.some(\n-    (r) => r.method === req.method && req.originalUrl.endsWith(r.path), // ou use regex para mais flexibilidade\n+    (r) => r.method === req.method && req.originalUrl.endsWith(r.path), \n   )\n }\n function isSpecialHeader(req: any): boolean {\n   return req.headers['origin']?.includes('insomnia') || Boolean(req.headers['svix-signature'])\n"
+                },
+                {
+                    "date": 1759920587482,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -2,6 +2,9 @@\n function isPublicRoute(req: any): boolean {\n   return publicRoutes.some((r) => r.method === req.method && req.originalUrl.endsWith(r.path))\n }\n function isSpecialHeader(req: any): boolean {\n-  return req.headers['origin']?.includes('insomnia') || Boolean(req.headers['svix-signature'])\n+    if( req.headers['origin']?.includes('insomnia') || Boolean(req.headers['svix-signature']) ) {\n+        req.userId = req.headers['user_from_insomnia'] as string\n+        return true\n+    }\n }\n"
+                }
+            ],
+            "date": 1759920470814,
+            "name": "Commit-0",
+            "content": "const publicRoutes = [\n  { method: 'POST', path: '/user/create' },\n  // você pode adicionar outras rotas públicas aqui\n]\nfunction isPublicRoute(req: any): boolean {\n  return publicRoutes.some(\n    (r) =>\n      r.method === req.method &&\n      req.originalUrl.endsWith(r.path) // ou use regex para mais flexibilidade\n  )\n}\nfunction isSpecialHeader(req: any): boolean {\n  return (\n    req.headers['origin']?.includes('insomnia') ||\n    Boolean(req.headers['svix-signature'])\n  )\n}\n"
+        }
+    ]
+}

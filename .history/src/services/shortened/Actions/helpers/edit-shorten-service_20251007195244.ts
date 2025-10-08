@@ -1,0 +1,33 @@
+import { BadRequestError } from '../../../../controllers/erros/http-erros'
+import { ShortenedUrlModel } from '../../../../models/shortened_urls-schema'
+
+export interface IEditShortenParams {
+  shortenId: string
+  newData: {
+    originalUrl?: string
+    customUrl?: string
+    expiresAt?: Date
+    status?: 'active' | 'inactive' | 'pending' | 'expired'
+  }
+}
+
+export async function EditShortenService({ shortenId, userId, newData }: IEditShortenParams) {
+  // Implementation for editing a shortened URL
+  // This is a placeholder implementation
+  if (!shortenId || !userId || !newData) throw new BadRequestError('Invalid parameters')
+
+  try {
+    const shortenUrl = await ShortenedUrlModel.findOneAndUpdate(
+      { id: shortenId, userId },
+      { $set: newData },
+      { new: true, runValidators: true },
+    ).exec()
+    if (!shortenUrl) throw new BadRequestError('Shortened URL not found')
+
+    return shortenUrl.toObject()
+  } catch (error) {
+    if (error instanceof BadRequestError) throw new BadRequestError(error.message)
+
+    throw new BadRequestError('Failed to edit shortened URL')
+  }
+}

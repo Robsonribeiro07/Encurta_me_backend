@@ -1,0 +1,30 @@
+{
+    "sourceFile": "src/controllers/links/update-shorten-controller.ts",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 3,
+            "patches": [
+                {
+                    "date": 1759876611008,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1759876642931,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,9 +1,9 @@\n import { Body, Controller, Get, Post, Route, Tags, Request, Query } from 'tsoa'\n import { ShortenService } from '../../services/shortened/shortten-service'\n-import type { ICreateNewShortenParams } from '../../services/shortened/helpers/create-new-shorten'\n+import type { ICreateNewShortenParams } from '../../services/shortened/shorten/helpers/create-new-shorten'\n import type { AuthenticatedRequest } from '../../middleware/auth-middlaware'\n-import type { IGetAllShortenProps } from '../../services/shortened/helpers/get-all-shorten'\n+import type { IGetAllShortenProps } from '../../services/shortened/shorten/helpers/get-all-shorten'\n \n @Route('links/update')\n @Tags('Links')\n export class CreateShortenController extends Controller {\n"
+                },
+                {
+                    "date": 1759877150207,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,11 +1,11 @@\n import { Body, Controller, Get, Post, Route, Tags, Request, Query } from 'tsoa'\n-import { ShortenService } from '../../services/shortened/shortten-service'\n import type { ICreateNewShortenParams } from '../../services/shortened/shorten/helpers/create-new-shorten'\n import type { AuthenticatedRequest } from '../../middleware/auth-middlaware'\n import type { IGetAllShortenProps } from '../../services/shortened/shorten/helpers/get-all-shorten'\n+import { ShortenActionsService } from '../../services/shortened/Actions/action-shorten-service'\n \n @Route('links/update')\n @Tags('Links')\n export class CreateShortenController extends Controller {\n-  private shortenService = new ShortenService()\n+  private shortenService = new ShortenActionsService()\n }\n"
+                },
+                {
+                    "date": 1759878807932,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,11 +1,24 @@\n-import { Body, Controller, Get, Post, Route, Tags, Request, Query } from 'tsoa'\n-import type { ICreateNewShortenParams } from '../../services/shortened/shorten/helpers/create-new-shorten'\n+import { Body, Controller, Route, Tags, Request, Patch } from 'tsoa'\n+import { ShortenActionsService } from '../../services/shortened/Actions/action-shorten-service'\n+import type { IEditShortenParams } from '../../services/shortened/Actions/helpers/edit-shorten-service'\n import type { AuthenticatedRequest } from '../../middleware/auth-middlaware'\n-import type { IGetAllShortenProps } from '../../services/shortened/shorten/helpers/get-all-shorten'\n-import { ShortenActionsService } from '../../services/shortened/Actions/action-shorten-service'\n \n @Route('links/update')\n @Tags('Links')\n-export class CreateShortenController extends Controller {\n-  private shortenService = new ShortenActionsService()\n+export class ActionsShortenController extends Controller {\n+  private shortenActionsService = new ShortenActionsService()\n+  \n+\n+    @Patch('/shorten')\n+    public async updateShortLink(\n+    @Body() body: IEditShortenParams,\n+    @Request() req: AuthenticatedRequest,\n+    ){\n+        return await this.shortenActionsService.editShorten({\n+            ...body\n+            , userId: req.userId!   \n+        })\n+\n+    }\n+    \n }\n"
+                }
+            ],
+            "date": 1759876611008,
+            "name": "Commit-0",
+            "content": "import { Body, Controller, Get, Post, Route, Tags, Request, Query } from 'tsoa'\nimport { ShortenService } from '../../services/shortened/shortten-service'\nimport type { ICreateNewShortenParams } from '../../services/shortened/helpers/create-new-shorten'\nimport type { AuthenticatedRequest } from '../../middleware/auth-middlaware'\nimport type { IGetAllShortenProps } from '../../services/shortened/helpers/get-all-shorten'\n\n@Route('links/update')\n@Tags('Links')\nexport class CreateShortenController extends Controller {\n  private shortenService = new ShortenService()\n\n}\n"
+        }
+    ]
+}

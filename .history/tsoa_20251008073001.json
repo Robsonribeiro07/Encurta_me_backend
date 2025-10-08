@@ -1,0 +1,23 @@
+{
+  "entryFile": "src/server.ts",
+  "noImplicitAdditionalProperties": "throw-on-extras",
+  "controllerPathGlobs": ["src/controllers/**/*controller.ts"],
+  "spec": {
+    "outputDirectory": "src/routes/swagger",
+    "specVersion": 3,
+    "basePath": "/api",
+    "name": "API EncurtaMe",
+    "description": "⚠️ **Todas as requisições exigem autenticação.**\n\nEnvie o header `Authorization: Bearer <token>`.\n\nSe o token estiver ausente ou inválido, o servidor retornará **401 Unauthorized**.",
+    "securityDefinitions": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "security": [{ "bearerAuth": [] }]
+  },
+  "routes": {
+    "routesDir": "src/routes"
+  }
+}

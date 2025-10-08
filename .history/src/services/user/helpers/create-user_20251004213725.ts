@@ -1,0 +1,12 @@
+import { type IUserSchema, UserModel } from '../../../models/user-schema'
+
+export function CreateUserService({ email }: IUserSchema) {
+  if (!email) return new Error('Email is required')
+
+  try {
+    const newUser = UserModel.create({ email })
+    return newUser
+  } catch (error) {
+    throw new Error('Error creating user')
+  }
+}

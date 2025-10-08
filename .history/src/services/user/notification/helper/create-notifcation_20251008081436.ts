@@ -1,0 +1,47 @@
+import z from 'zod'
+import { NotificationModel, type INotification } from '../../../../models/user/notification-schema'
+import { BadRequestError } from '../../../../controllers/erros/http-erros'
+
+interface CreateNotificationParams {
+  userId: string
+  message: string
+  type?: 'info' | 'success' | 'warning' | 'error'
+  title?: string
+  link?: string
+}
+const ValidCreateNotirficationParams = z.object({
+  userId: z.string().min(1, 'userId is required'),
+  message: z.string().min(1, 'message is required'),
+  type: z.enum(['info', 'success', 'warning', 'error']).optional(),
+  title: z.string().optional(),
+  link: z.string().url().optional(),
+})
+
+export async function createNotification({
+  userId,
+  message,
+  type = 'info',
+  title,
+  link,
+}: CreateNotificationParams) {
+  try {
+    ValidCreateNotirficationParams.parse({ userId, message, type, title, link })
+
+    const newNotification = await NotificationModel.create({
+      userId,
+      message,
+      type,
+      title,
+      link,
+      read: false,
+      createdAt: new Date(),
+    })
+
+    return newNotification.toObject()
+  } catch (error: any) {
+    if (error instanceof BadRequestError) throw new BadRequestError(error.message)
+
+    if (error.name === 'ZodError')
+      throw new BadRequestError(error.issues.map((e: any) => e.message).join(', '))
+  }
+}

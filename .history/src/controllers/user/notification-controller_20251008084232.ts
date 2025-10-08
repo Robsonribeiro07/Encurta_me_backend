@@ -1,0 +1,16 @@
+import { Body, Controller, Post, Route, Tags, Request, SuccessResponse, Response } from 'tsoa'
+import { NotificationService } from '../../services/user/notification/notification-service'
+import type { CreateNotificationParams } from '../../services/user/notification/helpers/create-notifcation'
+
+@Route('user/notification')
+@Tags('Users')
+export class NotificationServiceController extends Controller {
+  private NotificationService: NotificationService = new NotificationService()
+
+  @Post('/create')
+  @SuccessResponse('201', 'Created')
+  public async createNotification(@Body() body: CreateNotificationParams) {
+    this.setStatus(201)
+    return await this.NotificationService.createNotification(body)
+  }
+}
