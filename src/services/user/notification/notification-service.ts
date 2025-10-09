@@ -1,4 +1,3 @@
-import type { AuthenticatedRequest } from '../../../middleware/auth-middlaware'
 import {
   createNotificationHelper,
   type CreateNotificationParams,
@@ -7,6 +6,10 @@ import {
   getAllNotificationHelper,
   type GetAllNotificationParams,
 } from './helpers/get-all-notification'
+import {
+  markAsReadNotificationHelper,
+  type MarkAsReadNotificationParams,
+} from './helpers/mark-as-read'
 
 export class NotificationService {
   async createNotification(params: CreateNotificationParams) {
@@ -14,5 +17,8 @@ export class NotificationService {
   }
   async getAllNotifications(params: GetAllNotificationParams) {
     return await getAllNotificationHelper(params)
+  }
+  async markNotificationsAsRead(params: MarkAsReadNotificationParams) {
+    return await markAsReadNotificationHelper(params)
   }
 }

@@ -6,6 +6,7 @@ import {
   ZodErrorRequest,
 } from '../../../../controllers/erros/http-erros'
 import { FindUserServiceHelper } from '../../helpers/find-user'
+import { ValidCreateNotirficationParams } from '../../../../schemas/user/notification-schema'
 
 export interface CreateNotificationParams {
   userId?: string
@@ -14,17 +15,6 @@ export interface CreateNotificationParams {
   title?: string
   link?: string
 }
-const ValidCreateNotirficationParams = z
-  .object({
-    userId: z.string().min(1, 'userId is required'),
-    message: z.string().min(1, 'message is required'),
-    type: z.enum(['info', 'success', 'warning', 'error']).optional(),
-    title: z.string().min(2, 'title must be at least 2 characters'),
-    link: z.string().url().optional(),
-  })
-  .refine((data) => Object.keys(data).length > 0, {
-    message: 'At least one field must be provided',
-  })
 
 export async function createNotificationHelper({
   userId,

@@ -43,11 +43,16 @@ const models: TsoaRoute.Models = {
         "additionalProperties": {"dataType":"any"},
     },
     // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+    "NotificationType": {
+        "dataType": "refAlias",
+        "type": {"dataType":"union","subSchemas":[{"dataType":"enum","enums":["info"]},{"dataType":"enum","enums":["success"]},{"dataType":"enum","enums":["warning"]},{"dataType":"enum","enums":["error"]},{"dataType":"enum","enums":["all"]},{"dataType":"enum","enums":["read"]},{"dataType":"enum","enums":["unread"]}],"validators":{}},
+    },
+    // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
     "INotification": {
         "dataType": "refObject",
         "properties": {
             "userId": {"dataType":"string","required":true},
-            "type": {"dataType":"union","subSchemas":[{"dataType":"enum","enums":["info"]},{"dataType":"enum","enums":["success"]},{"dataType":"enum","enums":["warning"]},{"dataType":"enum","enums":["error"]},{"dataType":"enum","enums":["all"]},{"dataType":"enum","enums":["read"]},{"dataType":"enum","enums":["unread"]}],"required":true},
+            "type": {"ref":"NotificationType","required":true},
             "title": {"dataType":"string"},
             "message": {"dataType":"string","required":true},
             "read": {"dataType":"boolean","required":true},
@@ -76,6 +81,14 @@ const models: TsoaRoute.Models = {
             "totalPages": {"dataType":"double","required":true},
             "currentPage": {"dataType":"double","required":true},
             "totalItems": {"dataType":"double","required":true},
+        },
+        "additionalProperties": false,
+    },
+    // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+    "markNotificationsAsReadDTO": {
+        "dataType": "refObject",
+        "properties": {
+            "notificationId": {"dataType":"string"},
         },
         "additionalProperties": false,
     },
@@ -313,6 +326,37 @@ export function RegisterRoutes(app: Router) {
             }
         });
         // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+        const argsNotificationServiceController_markNotificationsAsRead: Record<string, TsoaRoute.ParameterSchema> = {
+                req: {"in":"request","name":"req","required":true,"dataType":"object"},
+                body: {"in":"body","name":"body","required":true,"ref":"markNotificationsAsReadDTO"},
+        };
+        app.patch('/user/notifications/mark-as-read',
+            ...(fetchMiddlewares<RequestHandler>(NotificationServiceController)),
+            ...(fetchMiddlewares<RequestHandler>(NotificationServiceController.prototype.markNotificationsAsRead)),
+
+            async function NotificationServiceController_markNotificationsAsRead(request: ExRequest, response: ExResponse, next: any) {
+
+            // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+
+            let validatedArgs: any[] = [];
+            try {
+                validatedArgs = templateService.getValidatedArgs({ args: argsNotificationServiceController_markNotificationsAsRead, request, response });
+
+                const controller = new NotificationServiceController();
+
+              await templateService.apiHandler({
+                methodName: 'markNotificationsAsRead',
+                controller,
+                response,
+                next,
+                validatedArgs,
+                successStatus: undefined,
+              });
+            } catch (err) {
+                return next(err);
+            }
+        });
+        // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
         const argsActionsShortenController_updateShortLink: Record<string, TsoaRoute.ParameterSchema> = {
                 body: {"in":"body","name":"body","required":true,"ref":"IEditShortenParamsBody"},
                 req: {"in":"request","name":"req","required":true,"dataType":"object"},
@@ -380,6 +424,7 @@ export function RegisterRoutes(app: Router) {
                 page: {"in":"query","name":"page","required":true,"dataType":"double"},
                 limit: {"in":"query","name":"limit","required":true,"dataType":"double"},
                 filter: {"in":"query","name":"filter","required":true,"dataType":"union","subSchemas":[{"dataType":"enum","enums":["all"]},{"dataType":"enum","enums":["active"]},{"dataType":"enum","enums":["inactive"]},{"dataType":"enum","enums":["pending"]},{"dataType":"enum","enums":["expired"]}]},
+                filterInput: {"in":"query","name":"filterInput","dataType":"string"},
         };
         app.get('/links/all-shorten',
             ...(fetchMiddlewares<RequestHandler>(CreateShortenController)),

@@ -26,7 +26,6 @@ export async function getAllNotificationHelper({
   filter,
 }: GetAllNotificationParams) {
   try {
-    console.log(filter)
     const findQuery =
       filter && filter !== 'all'
         ? filter === 'read' || filter === 'unread'

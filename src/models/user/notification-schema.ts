@@ -1,15 +1,9 @@
-import { Schema, model, Document } from 'mongoose'
-
-export enum NotificationType {
-  INFO = 'info',
-  SUCCESS = 'success',
-  WARNING = 'warning',
-  ERROR = 'error',
-}
+import { Schema, model } from 'mongoose'
+import type { NotificationType } from '../../schemas/user/notification-schema'
 
 export interface INotification {
   userId: string
-  type: 'info' | 'success' | 'warning' | 'error' | 'all' | 'read' | 'unread'
+  type: NotificationType
   title?: string
   message: string
   read: boolean

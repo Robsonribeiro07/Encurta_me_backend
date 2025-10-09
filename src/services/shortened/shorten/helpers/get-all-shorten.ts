@@ -9,6 +9,7 @@ export interface IGetAllShortenProps {
   page?: number
   limit?: number
   filter?: 'all' | 'active' | 'inactive' | 'pending' | 'expired'
+  filterInput?: string
 }
 
 export interface IGetAllShortenResult {
@@ -20,6 +21,7 @@ export interface IGetAllShortenResult {
 }
 export async function GetAllShortenHelper({
   userId,
+  filterInput,
   page = 1,
   limit = 10,
   filter = 'all',
@@ -27,7 +29,15 @@ export async function GetAllShortenHelper({
   if (!userId) throw new BadRequestError('User ID is required')
 
   try {
-    const filterQuery = filter && filter !== 'all' ? { status: filter, userId } : { userId }
+    const filterQuery: any = { userId }
+    if (filter && filter !== 'all') filterQuery.status = filter
+    if (filterInput) {
+      filterQuery.$or = [
+        { originalUrl: { $regex: filterInput, $options: 'i' } },
+        { shortenedUrl: { $regex: filterInput, $options: 'i' } },
+      ]
+    }
+
     const shortenedUrls = await ShortenedUrlModel.find(filterQuery)
       .skip((page - 1) * limit)
       .limit(limit)

@@ -22,12 +22,14 @@ export class CreateShortenController extends Controller {
     @Query() page: number,
     @Query() limit: number,
     @Query() filter: 'all' | 'active' | 'inactive' | 'pending' | 'expired',
+    @Query() filterInput?: string,
   ) {
     return await this.shortenService.getAllShorten({
       userId: req.userId!,
       page,
       limit,
       filter,
+      filterInput,
     })
   }
   @Get('/statistics/last-month')
