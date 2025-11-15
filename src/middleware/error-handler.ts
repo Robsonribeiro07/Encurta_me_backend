@@ -8,8 +8,6 @@ export function errorHandler(err: any, req: Request, res: Response, next: NextFu
   }
 
   console.log('Error caught by handler:', err.message)
-
-  // Se for HttpError customizado
   if (err instanceof HttpError) {
     return res.status(err.statusCode).json({
       success: false,
@@ -19,7 +17,6 @@ export function errorHandler(err: any, req: Request, res: Response, next: NextFu
     })
   }
 
-  // Erro de duplicata do MongoDB
   if (err.code === 11000) {
     return res.status(409).json({
       success: false,
@@ -29,11 +26,10 @@ export function errorHandler(err: any, req: Request, res: Response, next: NextFu
     })
   }
 
-  // Erro genérico
   console.error('Unhandled error:', err)
   return res.status(500).json({
     success: false,
-    error: 'Erro interno do servidor',
+    error: err.fields?.body?.message || 'Internal server error',
     statusCode: 500,
     timestamp: new Date().toISOString(),
   })

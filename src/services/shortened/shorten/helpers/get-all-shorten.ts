@@ -30,8 +30,9 @@ export async function GetAllShortenHelper({
 
   try {
     const filterQuery: any = { userId }
+
     if (filter && filter !== 'all') filterQuery.status = filter
-    if (filterInput) {
+    if (filterInput && filterInput.trim() !== '') {
       filterQuery.$or = [
         { originalUrl: { $regex: filterInput, $options: 'i' } },
         { shortenedUrl: { $regex: filterInput, $options: 'i' } },
@@ -40,6 +41,7 @@ export async function GetAllShortenHelper({
 
     const shortenedUrls = await ShortenedUrlModel.find(filterQuery)
       .skip((page - 1) * limit)
+      .sort({ createdAt: -1 })
       .limit(limit)
       .lean()
 
@@ -50,6 +52,7 @@ export async function GetAllShortenHelper({
     const totalPages = Math.ceil(total / limit)
     const totalClicks = shortenedUrlsWithoutLimit.reduce((acc, url) => acc + url.clicks, 0)
 
+    console.log(shortenedUrls, userId)
     return {
       shortenedUrls,
       totalPages,

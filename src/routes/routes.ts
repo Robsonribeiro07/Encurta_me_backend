@@ -10,9 +10,9 @@ import { UserController } from './../controllers/user/user-controller';
 // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
 import { NotificationServiceController } from './../controllers/user/notification-controller';
 // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
-import { ActionsShortenController } from './../controllers/links/update-shorten-controller';
-// WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
 import { CreateShortenController } from './../controllers/links/create-shorten-controller';
+// WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+import { ActionsShortenController } from './../controllers/links/actions-shorten-controller';
 import type { Request as ExRequest, Response as ExResponse, RequestHandler, Router } from 'express';
 
 
@@ -93,6 +93,22 @@ const models: TsoaRoute.Models = {
         "additionalProperties": false,
     },
     // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+    "ShortenedUrlOutput": {
+        "dataType": "refAlias",
+        "type": {"dataType":"nestedObjectLiteral","nestedProperties":{"clicks":{"dataType":"double","required":true},"userId":{"dataType":"string","required":true},"shortenedUrl":{"dataType":"string","required":true},"originalUrl":{"dataType":"string","required":true},"id":{"dataType":"string","required":true}},"validators":{}},
+    },
+    // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+    "ICreateNewShortenParams": {
+        "dataType": "refObject",
+        "properties": {
+            "originalUrl": {"dataType":"string"},
+            "userId": {"dataType":"string"},
+            "customUrl": {"dataType":"string"},
+            "expiresAt": {"dataType":"string"},
+        },
+        "additionalProperties": false,
+    },
+    // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
     "IShortenedUrlSchema": {
         "dataType": "refObject",
         "properties": {
@@ -103,6 +119,18 @@ const models: TsoaRoute.Models = {
             "clicks": {"dataType":"double","required":true},
             "expiresAt": {"dataType":"datetime"},
             "status": {"dataType":"union","subSchemas":[{"dataType":"enum","enums":["active"]},{"dataType":"enum","enums":["inactive"]},{"dataType":"enum","enums":["pending"]},{"dataType":"enum","enums":["expired"]}],"required":true},
+        },
+        "additionalProperties": false,
+    },
+    // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+    "IGetAllShortenResult": {
+        "dataType": "refObject",
+        "properties": {
+            "shortenedUrls": {"dataType":"array","array":{"dataType":"refObject","ref":"IShortenedUrlSchema"},"required":true},
+            "totalPages": {"dataType":"double","required":true},
+            "currentPage": {"dataType":"double","required":true},
+            "totalItems": {"dataType":"double","required":true},
+            "totalClicks": {"dataType":"double","required":true},
         },
         "additionalProperties": false,
     },
@@ -121,36 +149,15 @@ const models: TsoaRoute.Models = {
     "IEditShortenParamsBody": {
         "dataType": "refObject",
         "properties": {
-            "shortenId": {"dataType":"string"},
             "newData": {"ref":"IShortenEditableFields"},
         },
         "additionalProperties": false,
     },
     // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
-    "ShortenedUrlOutput": {
-        "dataType": "refAlias",
-        "type": {"dataType":"nestedObjectLiteral","nestedProperties":{"clicks":{"dataType":"double","required":true},"userId":{"dataType":"string","required":true},"shortenedUrl":{"dataType":"string","required":true},"originalUrl":{"dataType":"string","required":true},"id":{"dataType":"string","required":true}},"validators":{}},
-    },
-    // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
-    "ICreateNewShortenParams": {
+    "IDeleteShorten": {
         "dataType": "refObject",
         "properties": {
-            "originalUrl": {"dataType":"string"},
-            "userId": {"dataType":"string"},
-            "customUrl": {"dataType":"string"},
-            "expiresAt": {"dataType":"string"},
-        },
-        "additionalProperties": false,
-    },
-    // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
-    "IGetAllShortenResult": {
-        "dataType": "refObject",
-        "properties": {
-            "shortenedUrls": {"dataType":"array","array":{"dataType":"refObject","ref":"IShortenedUrlSchema"},"required":true},
-            "totalPages": {"dataType":"double","required":true},
-            "currentPage": {"dataType":"double","required":true},
-            "totalItems": {"dataType":"double","required":true},
-            "totalClicks": {"dataType":"double","required":true},
+            "shortenedIuid": {"dataType":"string","required":true},
         },
         "additionalProperties": false,
     },
@@ -357,37 +364,6 @@ export function RegisterRoutes(app: Router) {
             }
         });
         // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
-        const argsActionsShortenController_updateShortLink: Record<string, TsoaRoute.ParameterSchema> = {
-                body: {"in":"body","name":"body","required":true,"ref":"IEditShortenParamsBody"},
-                req: {"in":"request","name":"req","required":true,"dataType":"object"},
-        };
-        app.patch('/links/actions/update/shorten',
-            ...(fetchMiddlewares<RequestHandler>(ActionsShortenController)),
-            ...(fetchMiddlewares<RequestHandler>(ActionsShortenController.prototype.updateShortLink)),
-
-            async function ActionsShortenController_updateShortLink(request: ExRequest, response: ExResponse, next: any) {
-
-            // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
-
-            let validatedArgs: any[] = [];
-            try {
-                validatedArgs = templateService.getValidatedArgs({ args: argsActionsShortenController_updateShortLink, request, response });
-
-                const controller = new ActionsShortenController();
-
-              await templateService.apiHandler({
-                methodName: 'updateShortLink',
-                controller,
-                response,
-                next,
-                validatedArgs,
-                successStatus: undefined,
-              });
-            } catch (err) {
-                return next(err);
-            }
-        });
-        // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
         const argsCreateShortenController_createShortLink: Record<string, TsoaRoute.ParameterSchema> = {
                 body: {"in":"body","name":"body","required":true,"ref":"ICreateNewShortenParams"},
                 req: {"in":"request","name":"req","required":true,"dataType":"object"},
@@ -472,6 +448,68 @@ export function RegisterRoutes(app: Router) {
 
               await templateService.apiHandler({
                 methodName: 'getStatisticsLastMonth',
+                controller,
+                response,
+                next,
+                validatedArgs,
+                successStatus: undefined,
+              });
+            } catch (err) {
+                return next(err);
+            }
+        });
+        // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+        const argsActionsShortenController_updateShortLink: Record<string, TsoaRoute.ParameterSchema> = {
+                body: {"in":"body","name":"body","required":true,"ref":"IEditShortenParamsBody"},
+                req: {"in":"request","name":"req","required":true,"dataType":"object"},
+        };
+        app.patch('/links/actions/update/shorten',
+            ...(fetchMiddlewares<RequestHandler>(ActionsShortenController)),
+            ...(fetchMiddlewares<RequestHandler>(ActionsShortenController.prototype.updateShortLink)),
+
+            async function ActionsShortenController_updateShortLink(request: ExRequest, response: ExResponse, next: any) {
+
+            // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+
+            let validatedArgs: any[] = [];
+            try {
+                validatedArgs = templateService.getValidatedArgs({ args: argsActionsShortenController_updateShortLink, request, response });
+
+                const controller = new ActionsShortenController();
+
+              await templateService.apiHandler({
+                methodName: 'updateShortLink',
+                controller,
+                response,
+                next,
+                validatedArgs,
+                successStatus: undefined,
+              });
+            } catch (err) {
+                return next(err);
+            }
+        });
+        // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+        const argsActionsShortenController_deleteShortenLink: Record<string, TsoaRoute.ParameterSchema> = {
+                body: {"in":"body","name":"body","required":true,"ref":"IDeleteShorten"},
+                req: {"in":"request","name":"req","required":true,"dataType":"object"},
+        };
+        app.put('/links/actions/delete/shorten',
+            ...(fetchMiddlewares<RequestHandler>(ActionsShortenController)),
+            ...(fetchMiddlewares<RequestHandler>(ActionsShortenController.prototype.deleteShortenLink)),
+
+            async function ActionsShortenController_deleteShortenLink(request: ExRequest, response: ExResponse, next: any) {
+
+            // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+
+            let validatedArgs: any[] = [];
+            try {
+                validatedArgs = templateService.getValidatedArgs({ args: argsActionsShortenController_deleteShortenLink, request, response });
+
+                const controller = new ActionsShortenController();
+
+              await templateService.apiHandler({
+                methodName: 'deleteShortenLink',
                 controller,
                 response,
                 next,

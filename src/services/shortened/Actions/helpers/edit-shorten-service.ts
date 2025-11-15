@@ -10,7 +10,6 @@ export class IShortenEditableFields {
 }
 
 export class IEditShortenParamsBody {
-  shortenId?: string
   newData?: IShortenEditableFields
 }
 
@@ -32,28 +31,47 @@ export interface IEditShortenParams {
 }
 
 export async function EditShortenService({
-  shortenId,
   userId,
   newData,
 }: IEditShortenParamsBody & IEditShortenParams) {
   try {
-    ValidadeEditShorten.parse({ shortenId, newData })
+    if (!newData?.shortenedUrl) {
+      throw new BadRequestError('shortenedUrl is required')
+    }
 
-    const shortenUrl = await ShortenedUrlModel.findOneAndUpdate(
-      { id: shortenId, userId },
+    const shorten = await ShortenedUrlModel.findOne({
+      originalUrl: newData.originalUrl,
+      userId,
+    }).exec()
+
+    if (!shorten) throw new BadRequestError('Shortened URL not found')
+
+    ValidadeEditShorten.parse({
+      shortenId: shorten._id.toString(),
+      newData,
+    })
+
+    if (newData && newData.expiresAt === undefined) {
+      delete newData.expiresAt
+    }
+
+    console.log(newData)
+
+    const updated = await ShortenedUrlModel.findByIdAndUpdate(
+      shorten._id,
       { $set: newData },
       { new: true, runValidators: true },
     ).exec()
-    if (!shortenUrl) throw new BadRequestError('Shortened URL not found')
 
-    await shortenUrl.save()
+    if (!updated) throw new BadRequestError('Failed to update shortened URL')
 
-    return shortenUrl.toObject()
+    return updated.toObject()
   } catch (error: any) {
     if (error instanceof BadRequestError) throw new BadRequestError(error.message)
 
-    if (error.name === 'ZodError')
+    if (error.name === 'ZodError') {
       throw new BadRequestError(error.issues.map((e: any) => e.message).join(', '))
+    }
 
     throw new BadRequestError('Failed to edit shortened URL')
   }

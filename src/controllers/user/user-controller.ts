@@ -20,6 +20,7 @@ export class UserController extends Controller {
   @SuccessResponse('201', 'Created')
   public async createUserWithClerkWebhook(@Body() body: ClerkWebhookPayload) {
     this.setStatus(201)
+    console.log(body)
     return await this.userService.createUserWithClerkWebhook({
       email: body.data.email_addresses?.[0]?.email_address!,
       id: body.data.id,

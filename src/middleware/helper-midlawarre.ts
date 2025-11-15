@@ -10,8 +10,7 @@ export function isPublicRoute(req: Request): boolean {
 export function isSpecialHeader(req: AuthenticatedRequest): boolean {
   if (req.headers['svix-signature']) return true
 
-  // Insomnia ou outros testes
-  if (req.headers['origin']?.includes('insomnia')) {
+  if (req.headers['origin']?.includes('httpClient')) {
     req.userId = req.headers['user_from_insomnia'] as string
     return true
   }

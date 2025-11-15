@@ -193,80 +193,6 @@
 				"type": "object",
 				"additionalProperties": false
 			},
-			"IShortenedUrlSchema": {
-				"properties": {
-					"id": {
-						"type": "string"
-					},
-					"originalUrl": {
-						"type": "string"
-					},
-					"shortenedUrl": {
-						"type": "string"
-					},
-					"userId": {
-						"type": "string"
-					},
-					"clicks": {
-						"type": "number",
-						"format": "double"
-					},
-					"expiresAt": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"status": {
-						"type": "string",
-						"enum": [
-							"active",
-							"inactive",
-							"pending",
-							"expired"
-						]
-					}
-				},
-				"required": [
-					"id",
-					"originalUrl",
-					"shortenedUrl",
-					"userId",
-					"clicks",
-					"status"
-				],
-				"type": "object",
-				"additionalProperties": false
-			},
-			"IShortenEditableFields": {
-				"properties": {
-					"originalUrl": {
-						"type": "string"
-					},
-					"shortenedUrl": {
-						"type": "string"
-					},
-					"expiresAt": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"status": {
-						"type": "string"
-					}
-				},
-				"type": "object",
-				"additionalProperties": false
-			},
-			"IEditShortenParamsBody": {
-				"properties": {
-					"shortenId": {
-						"type": "string"
-					},
-					"newData": {
-						"$ref": "#/components/schemas/IShortenEditableFields"
-					}
-				},
-				"type": "object",
-				"additionalProperties": false
-			},
 			"ShortenedUrlOutput": {
 				"properties": {
 					"clicks": {
@@ -313,6 +239,49 @@
 				"type": "object",
 				"additionalProperties": false
 			},
+			"IShortenedUrlSchema": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"originalUrl": {
+						"type": "string"
+					},
+					"shortenedUrl": {
+						"type": "string"
+					},
+					"userId": {
+						"type": "string"
+					},
+					"clicks": {
+						"type": "number",
+						"format": "double"
+					},
+					"expiresAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"status": {
+						"type": "string",
+						"enum": [
+							"active",
+							"inactive",
+							"pending",
+							"expired"
+						]
+					}
+				},
+				"required": [
+					"id",
+					"originalUrl",
+					"shortenedUrl",
+					"userId",
+					"clicks",
+					"status"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
 			"IGetAllShortenResult": {
 				"properties": {
 					"shortenedUrls": {
@@ -344,6 +313,46 @@
 					"currentPage",
 					"totalItems",
 					"totalClicks"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"IShortenEditableFields": {
+				"properties": {
+					"originalUrl": {
+						"type": "string"
+					},
+					"shortenedUrl": {
+						"type": "string"
+					},
+					"expiresAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"status": {
+						"type": "string"
+					}
+				},
+				"type": "object",
+				"additionalProperties": false
+			},
+			"IEditShortenParamsBody": {
+				"properties": {
+					"newData": {
+						"$ref": "#/components/schemas/IShortenEditableFields"
+					}
+				},
+				"type": "object",
+				"additionalProperties": false
+			},
+			"IDeleteShorten": {
+				"properties": {
+					"shortenedIuid": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"shortenedIuid"
 				],
 				"type": "object",
 				"additionalProperties": false
@@ -685,65 +694,6 @@
 				}
 			}
 		},
-		"/links/actions/update/shorten": {
-			"patch": {
-				"operationId": "UpdateShortLink",
-				"responses": {
-					"200": {
-						"description": "Ok",
-						"content": {
-							"application/json": {
-								"schema": {
-									"allOf": [
-										{
-											"$ref": "#/components/schemas/IShortenedUrlSchema"
-										},
-										{
-											"properties": {
-												"_id": {
-													"$ref": "#/components/schemas/mongoose.Types.ObjectId"
-												}
-											},
-											"required": [
-												"_id"
-											],
-											"type": "object"
-										},
-										{
-											"properties": {
-												"__v": {
-													"type": "number",
-													"format": "double"
-												}
-											},
-											"required": [
-												"__v"
-											],
-											"type": "object"
-										}
-									]
-								}
-							}
-						}
-					}
-				},
-				"tags": [
-					"Links Actions"
-				],
-				"security": [],
-				"parameters": [],
-				"requestBody": {
-					"required": true,
-					"content": {
-						"application/json": {
-							"schema": {
-								"$ref": "#/components/schemas/IEditShortenParamsBody"
-							}
-						}
-					}
-				}
-			}
-		},
 		"/links/shorten": {
 			"post": {
 				"operationId": "CreateShortLink",
@@ -878,6 +828,124 @@
 				],
 				"security": [],
 				"parameters": []
+			}
+		},
+		"/links/actions/update/shorten": {
+			"patch": {
+				"operationId": "UpdateShortLink",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/IShortenedUrlSchema"
+										},
+										{
+											"properties": {
+												"_id": {
+													"$ref": "#/components/schemas/mongoose.Types.ObjectId"
+												}
+											},
+											"required": [
+												"_id"
+											],
+											"type": "object"
+										},
+										{
+											"properties": {
+												"__v": {
+													"type": "number",
+													"format": "double"
+												}
+											},
+											"required": [
+												"__v"
+											],
+											"type": "object"
+										}
+									]
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Links Actions"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/IEditShortenParamsBody"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/links/actions/delete/shorten": {
+			"put": {
+				"operationId": "DeleteShortenLink",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/IShortenedUrlSchema"
+										},
+										{
+											"properties": {
+												"_id": {
+													"$ref": "#/components/schemas/mongoose.Types.ObjectId"
+												}
+											},
+											"required": [
+												"_id"
+											],
+											"type": "object"
+										},
+										{
+											"properties": {
+												"__v": {
+													"type": "number",
+													"format": "double"
+												}
+											},
+											"required": [
+												"__v"
+											],
+											"type": "object"
+										}
+									]
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Links Actions"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/IDeleteShorten"
+							}
+						}
+					}
+				}
 			}
 		}
 	},
