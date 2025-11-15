@@ -7,7 +7,6 @@ import { RegisterRoutes } from './routes/routes'
 import connectDb from './config/mongodb'
 import { errorHandler } from './middleware/error-handler'
 import { authMiddleware } from './middleware/auth-middlaware'
-import { RedirectController } from './controllers/redirect-controller'
 
 dotenv.config()
 

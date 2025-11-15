@@ -349,6 +349,9 @@
 				"properties": {
 					"shortenedIuid": {
 						"type": "string"
+					},
+					"shortenedUrl": {
+						"type": "string"
 					}
 				},
 				"required": [
@@ -414,6 +417,51 @@
 						}
 					}
 				]
+			}
+		},
+		"/ping": {
+			"put": {
+				"operationId": "Ping",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"ok": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"ok"
+									],
+									"type": "object"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "Internal server error",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "number",
+									"enum": [
+										null
+									],
+									"nullable": true
+								}
+							}
+						}
+					}
+				},
+				"description": "Ping endpoint para manter Render acordado",
+				"tags": [
+					"Ping"
+				],
+				"security": [],
+				"parameters": []
 			}
 		},
 		"/user/create": {
