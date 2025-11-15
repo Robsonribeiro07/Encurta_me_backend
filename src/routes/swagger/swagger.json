@@ -419,7 +419,7 @@
 				]
 			}
 		},
-		"/ping": {
+		"/Ping/Teste": {
 			"put": {
 				"operationId": "Ping",
 				"responses": {
